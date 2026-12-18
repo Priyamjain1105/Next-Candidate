@@ -1,0 +1,54 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.7 Chrome/138.0.7204.251 Electron/37.7.1 Safari/537.36" version="28.2.7">
+  <diagram name="Page-1" id="NcruVD6p_jnYJk9_7Yxn">
+    <mxGraphModel dx="1079" dy="594" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zPQIPLApmtrYXiASzco9-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="zPQIPLApmtrYXiASzco9-1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-1" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="110" width="480" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-2" value="Header" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="110" width="480" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-3" value="Footer" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="350" width="480" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-6" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="250" y="210" width="225" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-4" value="" style="rounded=0;whiteSpace=wrap;html=1;rotation=90;" vertex="1" parent="zPQIPLApmtrYXiASzco9-6">
+          <mxGeometry x="115" y="-85" width="20" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-5" value="Enter New Job Role" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="zPQIPLApmtrYXiASzco9-6">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-10" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="110" width="480" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-11" value="Header" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="110" width="480" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-12" value="Footer" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="350" width="480" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-14" value="" style="rounded=0;whiteSpace=wrap;html=1;rotation=90;" vertex="1" parent="1">
+          <mxGeometry x="810" y="20" width="20" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-16" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;AXA Global Business Services - Contract Management - Bangalore&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="680" y="157.5" width="280" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-17" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Role simple understanding&lt;/font&gt;&lt;/h1&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="680" y="167.5" width="460" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="zPQIPLApmtrYXiASzco9-18" value="&lt;div&gt;Understanding the role in layman language&lt;/div&gt;&lt;div&gt;Imagine AXA has outsourced its IT services to companies like Accenture, TCS, Infosys, IBM or Wipro.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;AXA has agreements with these vendors covering:&lt;/div&gt;&lt;div&gt;- What services they will provide.&lt;/div&gt;&lt;div&gt;- How much AXA will pay them.&lt;/div&gt;&lt;div&gt;- How long the agreement will remain valid.&lt;/div&gt;&lt;div&gt;- What happens if the scope of work changes.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="710" y="210" width="420" height="140" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
