@@ -1,27 +1,30 @@
-from flask import render_template,request,jsonify,redirect,url_for
-from web_interface.model import Club1
+"""HTTP routes for Next Candidate."""
+from __future__ import annotations
 
-def register_routes(app,db):
-    @app.route('/')
-    def home():
-        return render_template('index.html')
-    
-    @app.route('/data',methods = ['GET','POST'])
-    def data():
-        if request.method == 'GET':
-            club = club.query.all()
-            result = {"data":[item.to_dict() for item in club]}
-            return jsonify(result)
-        
-    @app.route('/submit',methods = ['GET','POST'])
-    def form():
-        if request.method == 'POST':
-            name = request.form.get('name')
-            email = request.form.get('email')
-            password = request.form.get('password')
+from flask import Flask, jsonify, render_template, request
 
-            details = Club1(name = name, email= email,password = password)
-            db.session.add(details)
-            db.session.commit()
-            print("DATA Submited")
-            return redirect(url_for("data"))
+from agent import analyze_job_role
+
+
+def register_routes(app: Flask) -> None:
+    """Attach all HTTP routes to the Flask app."""
+
+    @app.get("/")
+    def index():
+        """Serve the Next Candidate UI."""
+        return render_template("index.html")
+
+    @app.post("/api/analyze-role")
+    def analyze_role():
+        """Analyze a job role using the LangChain agent module."""
+        payload = request.get_json(silent=True) or {}
+        role = (payload.get("role") or "").strip()
+
+        if not role:
+            return jsonify({"error": "Job role is required."}), 400
+
+        try:
+            brief = analyze_job_role(role)
+            return jsonify({"role": role, **brief.model_dump()})
+        except Exception as exc:
+            return jsonify({"error": str(exc)}), 500
