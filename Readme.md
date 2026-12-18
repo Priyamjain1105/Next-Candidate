@@ -1,7 +1,12 @@
 # Next Candidate
 > ### Help's You Prepare with your Next Candidate Hire
 
-![alt text](images/thumbnail.png)
+
+<a href= "https://next-candidate.vercel.app/">
+<p align = "middle">
+  <img width="1000"  alt="download (2) (1)" src="images/thumbnail.png" />
+</p>
+</a>
 
 ### Authors
 - **Developed By:** Priyam Jain 
