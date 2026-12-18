@@ -1,0 +1,1 @@
+To build the ai tool for the recruiter to be able to get the interview prep data for the next hiring, it include data such as brief simple understanding, other similar roles, ques to ask candidate etc
