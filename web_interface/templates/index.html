@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}Next Candidate — AI Hiring Prep{% endblock %}
+{% block title %}Next Candidate{% endblock %}
 
 {% block head_content %}
 <style>
     @keyframes fadeSlideUp {
         from {
             opacity: 0;
-            transform: translateY(12px);
+            transform: translateY(10px);
         }
 
         to {
@@ -17,135 +17,106 @@
     }
 
     .animate-fade-up {
-        animation: fadeSlideUp 0.4s ease-out forwards;
+        animation: fadeSlideUp 0.35s ease-out forwards;
     }
 
-    .glow-focus:focus-within {
-        box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.5), 0 0 28px -4px rgba(99, 102, 241, 0.25);
-        border-color: rgba(99, 102, 241, 0.6);
+    .input-shell:focus-within {
+        border-color: rgba(99, 102, 241, 0.65);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div id="workspace" class="flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6 transition-all duration-500">
+<div class="flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6">
 
-    <!-- Search / Prompt Section (Starts centered, moves to top on submit) -->
+    <!-- Prompt Area -->
     <div id="search-container"
-        class="flex-1 flex flex-col items-center justify-center py-12 transition-all duration-500">
-
-        <!-- Hero Text (Hidden after submit) -->
+        class="flex-1 flex flex-col items-center justify-center py-12 transition-all duration-300">
         <div id="hero-intro" class="text-center mb-8 max-w-xl animate-fade-up">
             <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-3">
-                Understand any role in seconds.
+                Understand any role before the call.
             </h1>
             <p class="text-sm sm:text-base text-zinc-400">
-                Enter a job role below. Your LangChain agent will break it down in plain language so you can screen
-                candidates with confidence.
+                Enter a job role to get a clear, plain-language briefing for your next hire.
             </p>
         </div>
 
-        <!-- Input Form -->
         <form id="role-form" class="w-full max-w-2xl">
             <div
-                class="relative flex items-center bg-[#121215] border border-zinc-800 rounded-2xl p-2 glow-focus transition-all shadow-2xl">
+                class="input-shell flex items-center bg-zinc-900/90 border border-zinc-800 rounded-2xl p-2 transition-all">
                 <div class="pl-3 pr-2 text-zinc-500">
                     <i data-lucide="search" class="w-5 h-5"></i>
                 </div>
-                <input type="text" id="role-input" name="role" autocomplete="off"
-                    placeholder="Enter New Job Role (e.g., AXA Global Business Services - Contract Management - Bangalore)"
+                <input type="text" id="role-input" name="role" autocomplete="off" placeholder="Enter New Job Role"
                     class="w-full bg-transparent text-zinc-100 placeholder-zinc-500 text-sm sm:text-base py-2.5 px-2 focus:outline-none"
                     required />
-                <button type="submit" id="submit-btn"
-                    class="shrink-0 flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-sm font-medium px-4 py-2.5 rounded-xl transition-all shadow-lg shadow-indigo-500/20">
-                    <span>Generate</span>
+                <button type="submit"
+                    class="shrink-0 inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-sm font-medium px-4 py-2.5 rounded-xl transition-all">
+                    <span>Explore</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
             </div>
         </form>
 
-        <!-- Quick Example Chips (Hidden after submit) -->
         <div id="example-chips" class="flex flex-wrap items-center justify-center gap-2 mt-5">
-            <span class="text-xs text-zinc-600 mr-1">Try:</span>
             <button type="button"
-                class="chip text-xs px-3 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors">
+                class="chip text-xs px-3 py-1.5 rounded-full bg-zinc-900/70 border border-zinc-800/90 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors">
                 AXA Global Business Services - Contract Management - Bangalore
             </button>
             <button type="button"
-                class="chip text-xs px-3 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors">
-                Senior Python Backend Engineer - Fintech
+                class="chip text-xs px-3 py-1.5 rounded-full bg-zinc-900/70 border border-zinc-800/90 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors">
+                Product Manager - B2B SaaS
             </button>
         </div>
     </div>
 
-    <!-- Agent Thinking State (Hidden by default) -->
+    <!-- Loading State -->
     <div id="loading-state" class="hidden w-full max-w-2xl mx-auto py-8">
-        <div class="bg-[#121215] border border-zinc-800/80 rounded-2xl p-6 flex items-start gap-4">
-            <div
-                class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0">
-                <i data-lucide="loader-2" class="w-4 h-4 text-indigo-400 animate-spin"></i>
-            </div>
-            <div class="space-y-2 flex-1">
-                <p class="text-sm font-medium text-zinc-200">Agent is analyzing the role...</p>
-                <p id="loading-step" class="text-xs font-mono text-zinc-500">Deconstructing job title and industry
-                    context</p>
-                <div class="w-full bg-zinc-800/60 h-1 rounded-full overflow-hidden mt-3">
-                    <div class="bg-indigo-500 h-full w-2/3 animate-pulse rounded-full"></div>
-                </div>
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 flex items-center gap-4">
+            <i data-lucide="loader-2" class="w-5 h-5 text-indigo-400 animate-spin shrink-0"></i>
+            <div class="space-y-1">
+                <p class="text-sm font-medium text-zinc-200">Preparing role brief</p>
+                <p id="loading-step" class="text-xs text-zinc-500">Breaking down responsibilities in plain language</p>
             </div>
         </div>
     </div>
 
-    <!-- Generated Result View (Hidden by default, matches wireframe #2) -->
+    <!-- Result View -->
     <div id="result-container" class="hidden w-full max-w-3xl mx-auto pb-16 space-y-6 animate-fade-up">
-
-        <!-- Active Role Badge / Header -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div
-                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm font-mono text-indigo-300 shadow-sm">
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-zinc-200">
                 <i data-lucide="briefcase" class="w-4 h-4 text-indigo-400 shrink-0"></i>
-                <span id="result-role-title" class="truncate"></span>
+                <span id="result-role-title"></span>
             </div>
-            <button id="reset-btn"
-                class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded-lg border border-zinc-800/80 hover:bg-zinc-900 transition-colors">
+            <button id="reset-btn" type="button"
+                class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-900 transition-colors">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                 New Role
             </button>
         </div>
 
-        <!-- Primary Output Card: Role Simple Understanding -->
-        <section class="bg-[#121215] border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-            <div class="flex items-center gap-2.5 mb-5">
-                <div
-                    class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                    <i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i>
-                </div>
-                <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-white">
-                    Role simple understanding
-                </h2>
-            </div>
-
-            <div id="result-content" class="space-y-5 text-zinc-300 text-sm sm:text-base leading-relaxed">
-                <!-- Dynamically populated by JS / Flask API -->
-            </div>
+        <section class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-white mb-5">
+                Role simple understanding
+            </h2>
+            <div id="result-content" class="space-y-4 text-zinc-300 text-sm sm:text-base leading-relaxed"></div>
         </section>
 
-        <!-- Placeholder for additional LangChain Agent modules (Screening Questions, Red Flags, etc.) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-[#121215]/70 border border-zinc-800/80 rounded-2xl p-5">
-                <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 mb-3">
-                    <i data-lucide="message-square-quote" class="w-4 h-4 text-indigo-400"></i>
-                    Key Screening Areas
-                </div>
+            <section class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-5">
+                <h3 class="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-3">
+                    What to Probe
+                </h3>
                 <ul id="result-screening" class="space-y-2 text-sm text-zinc-300"></ul>
-            </div>
-            <div class="bg-[#121215]/70 border border-zinc-800/80 rounded-2xl p-5">
-                <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 mb-3">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i>
-                    What Good Looks Like
-                </div>
+            </section>
+            <section class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-5">
+                <h3 class="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-3">
+                    Strong Signals
+                </h3>
                 <ul id="result-good" class="space-y-2 text-sm text-zinc-300"></ul>
-            </div>
+            </section>
         </div>
     </div>
 
@@ -168,7 +139,6 @@
     const resultGood = document.getElementById('result-good');
     const resetBtn = document.getElementById('reset-btn');
 
-    // Fill input when clicking example chips
     document.querySelectorAll('.chip').forEach(chip => {
         chip.addEventListener('click', () => {
             roleInput.value = chip.textContent.trim();
@@ -176,7 +146,6 @@
         });
     });
 
-    // Reset back to centered initial screen
     resetBtn.addEventListener('click', () => {
         resultContainer.classList.add('hidden');
         loadingState.classList.add('hidden');
@@ -188,13 +157,11 @@
         roleInput.focus();
     });
 
-    // Handle Form Submission
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const role = roleInput.value.trim();
         if (!role) return;
 
-        // Transition UI from centered hero to active workspace
         heroIntro.classList.add('hidden');
         exampleChips.classList.add('hidden');
         searchContainer.classList.remove('flex-1', 'justify-center', 'py-12');
@@ -202,76 +169,53 @@
         resultContainer.classList.add('hidden');
         loadingState.classList.remove('hidden');
 
-        // Simulated agent step updates
         const steps = [
-            "Deconstructing job title and industry context...",
-            "Translating domain jargon into layman terms...",
-            "Generating recruiter briefing..."
+            'Breaking down responsibilities in plain language',
+            'Mapping core stakeholder expectations',
+            'Drafting recruiter talking points'
         ];
-        let stepIdx = 0;
-        const stepInterval = setInterval(() => {
-            stepIdx = (stepIdx + 1) % steps.length;
-            loadingStep.textContent = steps[stepIdx];
-        }, 700);
+        let i = 0;
+        const timer = setInterval(() => {
+            i = (i + 1) % steps.length;
+            loadingStep.textContent = steps[i];
+        }, 650);
 
         try {
-            // TODO: Replace this mock timeout with your actual Flask + LangChain endpoint:
-            // const res = await fetch('/api/analyze-role', {
-            //     method: 'POST',
-            //     headers: { 'Content-Type': 'application/json' },
-            //     body: JSON.stringify({ role })
-            // });
-            // const data = await res.json();
+            await new Promise(resolve => setTimeout(resolve, 1400));
+            clearInterval(timer);
 
-            await new Promise(resolve => setTimeout(resolve, 1600));
-            clearInterval(stepInterval);
-
-            // Demo data mirroring your wireframe
             resultRoleTitle.textContent = role;
             resultContent.innerHTML = `
-                <p class="text-zinc-400 text-xs uppercase tracking-wider font-mono">Understanding the role in layman language</p>
-                <p>Imagine <strong class="text-zinc-100 font-medium">AXA</strong> has outsourced its IT services to companies like Accenture, TCS, Infosys, IBM or Wipro.</p>
-                <p class="pt-1">AXA has agreements with these vendors covering:</p>
-                <ul class="space-y-2.5 pl-1">
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
-                        <span>What services they will provide.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
-                        <span>How much AXA will pay them.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
-                        <span>How long the agreement will remain valid.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
-                        <span>What happens if the scope of work changes.</span>
-                    </li>
+                <p class="text-xs uppercase tracking-wider text-zinc-400">Understanding the role in layman language</p>
+                <p>Imagine <strong class="text-white font-medium">AXA</strong> has outsourced its IT services to companies like Accenture, TCS, Infosys, IBM or Wipro.</p>
+                <p>AXA has agreements with these vendors covering:</p>
+                <ul class="space-y-2 pl-4 list-disc marker:text-indigo-400">
+                    <li>What services they will provide.</li>
+                    <li>How much AXA will pay them.</li>
+                    <li>How long the agreement will remain valid.</li>
+                    <li>What happens if the scope of work changes.</li>
                 </ul>
             `;
 
             resultScreening.innerHTML = `
-                <li class="flex gap-2"><span class="text-indigo-400">•</span> Experience managing IT vendor SLAs & SOWs</li>
-                <li class="flex gap-2"><span class="text-indigo-400">•</span> Handling contract renewals and redlining</li>
-                <li class="flex gap-2"><span class="text-indigo-400">•</span> Stakeholder communication with legal & finance</li>
+                <li>Experience managing IT vendor SLAs and statements of work</li>
+                <li>Handling contract renewals, pricing, and redlines</li>
+                <li>Coordinating with legal, procurement, and finance</li>
             `;
 
             resultGood.innerHTML = `
-                <li class="flex gap-2"><span class="text-amber-400">•</span> Clear examples of cost savings or risk mitigation</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> Comfort negotiating with Tier-1 IT service providers</li>
-                <li class="flex gap-2"><span class="text-amber-400">•</span> Structured approach to tracking scope creep</li>
+                <li>Concrete examples of cost control or risk reduction</li>
+                <li>Calm negotiation with large service providers</li>
+                <li>Clear tracking when scope changes mid-contract</li>
             `;
 
             loadingState.classList.add('hidden');
             resultContainer.classList.remove('hidden');
             lucide.createIcons();
-
         } catch (err) {
-            clearInterval(stepInterval);
+            clearInterval(timer);
             loadingState.classList.add('hidden');
-            alert('Something went wrong while analyzing the role.');
+            alert('Unable to generate the role brief right now.');
         }
     });
 </script>
