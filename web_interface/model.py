@@ -1,4 +1,4 @@
-from app import db
+from web_interface.app import db
 
 class Club1(db.Model):
       __tablename__ = 'club1'

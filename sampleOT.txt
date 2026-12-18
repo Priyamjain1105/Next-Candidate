@@ -1,0 +1,334 @@
+This is an AXA UK IT Procurement & Contract Negotiation / Supplier Contract Management role. The important thing to understand is that this is not a conventional procurement role where someone primarily raises purchase orders, processes invoices or purchases goods.
+
+The client is looking for someone who can manage, draft, review and negotiate commercial contracts with third-party IT suppliers, ensuring AXA gets the best commercial value while following its procurement policies.
+
+Let's break it down from a recruitment perspective.
+1. Understanding the role in layman language
+Imagine AXA has outsourced its IT services to companies like Accenture, TCS, Infosys, IBM or Wipro.
+
+AXA has agreements with these vendors covering:
+- What services they will provide.
+- How much AXA will pay them.
+- How long the agreement will remain valid.
+- What happens if the scope of work changes.
+- What happens if additional services are required.
+- What are the responsibilities and obligations of both parties.
+Now, whenever AXA wants to renew, modify, extend or change an existing agreement, someone needs to manage the contract and negotiate the terms with the vendor.
+
+That's exactly what this person will do.
+
+For example:
+
+AXA has an IT services contract with TCS worth £5 million.
+
+Now:
+- AXA wants to extend the contract for another year.
+- TCS proposes a price increase.
+- AXA wants to negotiate better commercial terms.
+- The scope of work has changed and needs to be documented.
+This person will coordinate with the IT Partner Manager, understand AXA's requirements, negotiate with TCS, get the necessary approvals and ensure the updated contract is executed correctly.
+
+In simple words: AXA needs someone who can negotiate with IT vendors, manage their contracts and protect AXA's commercial interests.
+2. What will the candidate actually do?
+Responsibility        Meaning in simple language
+Contract management        Manage vendor agreements from drafting to execution.
+Contract negotiation        Negotiate pricing, payment terms, contract duration, service obligations and other commercial terms.
+SOW management        Manage Statements of Work defining what services the vendor must deliver.
+CCN management        Handle Contract Change Notices whenever an existing agreement needs modification.
+Amendments        Update existing contracts when terms, scope, pricing or timelines change.
+Stakeholder management        Coordinate with IT Partner Managers, procurement, finance, legal and senior management.
+Governance & reporting        Track contracts, approvals, renewals, negotiations and compliance.
+Process improvement        Identify delays or inefficiencies in contract management and suggest improvements.
+
+Understand these three important terms
+These are particularly important when screening candidates.
+- SOW (Statement of Work): A document explaining exactly what work a vendor has to deliver, timelines, deliverables and commercials.
+- CCN (Contract Change Notice): A formal document recording changes to an existing contract.
+- Contract Amendment: An official modification to an existing agreement, such as changing pricing, duration or contractual clauses.
+3. Ideal candidate profile
+Target candidate
+IT Procurement / Commercial Contract Management Professional
+- Experience: 5+ years in procurement, contract management or supplier management.
+- Strong experience negotiating third-party vendor contracts.
+- Understanding of commercial terms and contractual documentation.
+- Experience managing SOWs, amendments, renewals and contract changes.
+- Exposure to IT services / technology vendor contracts.
+- Strong stakeholder management and negotiation skills.
+- Financial services or regulated industry experience preferred.
+
+Ideal background: Someone who has negotiated contracts with IT service providers and managed the complete contractual lifecycle.
+
+Important distinction: Don't shortlist someone just because they have 7–10 years of procurement experience. They must have actual contract negotiation and commercial contract management exposure.
+
+
+
+
+
+-------------------------------------------------------------
+4. Which companies should you target?
+I would divide your sourcing into four categories.
+A. IT services and consulting companies
+High priority
+These companies are particularly relevant because employees often work on client-side commercial agreements, vendor contracts, SOWs, renewals and contract negotiations.
+
+
+
+
+
+
+
+
+
+
+TCS
+
+
+
+
+
+
+
+
+
+
+
+Infosys
+
+
+
+
+
+
+
+
+
+
+
+Wipro
+
+
+
+
+
+
+
+
+
+
+
+Accenture
+
+
+
+
+
+
+
+
+
+
+
+IBM
+
+
+
+
+
+
+
+
+
+
+
+Capgemini
+
+
+
+
+
+
+
+
+
+
+
+Cognizant
+
+
+
+
+
+
+
+
+
+
+
+HCLTech
+
+
+B. Financial services and banking companies
+High priority
+These are particularly useful because AXA prefers people familiar with regulated environments.
+- HSBC
+- Barclays
+- Standard Chartered
+- Lloyds Banking Group
+- NatWest Group
+- Citi
+- JPMorgan Chase
+- Deutsche Bank
+- BNP Paribas
+- Wells Fargo
+Look particularly for their procurement, third-party management, commercial management and vendor management teams.
+C. Insurance companies
+High priority
+- AXA
+- Allianz
+- Zurich Insurance
+- Aviva
+- Prudential
+- Chubb
+- Generali
+- MetLife
+- AIG
+- SBI Life Insurance
+D. Consulting and professional services
+- Deloitte
+- EY
+- PwC
+- KPMG
+- GEP
+- Genpact
+- EXL
+Prioritise candidates who have worked in commercial procurement, IT vendor contracting or supplier commercial management rather than general consulting.
+5. Which designations should you search for?
+This is very important because the right candidates may not have Procurement Manager as their designation.
+Priority        Designations
+High        Contract Manager
+High        Commercial Contract Manager
+High        IT Contract Manager
+High        Senior Contract Specialist
+High        Procurement Manager – IT
+High        IT Procurement Specialist
+High        Commercial Manager
+High        Supplier Contract Manager
+Medium        Vendor Management Manager
+Medium        Strategic Sourcing Manager – IT
+Medium        Procurement Specialist
+Medium        Contract Negotiation Specialist
+Medium        Supplier Relationship Manager
+Medium        Commercial Procurement Lead
+Medium        IT Partner Manager
+
+My recommendation: Start with Contract Manager, IT Contract Manager, Commercial Contract Manager and Procurement Manager – IT.
+
+These designations are more likely to give you candidates with the required commercial negotiation experience.
+6. Naukri Boolean search strings
+I would start with these searches rather than searching only for procurement professionals.
+
+Search 1: Contract management + negotiation
+NAUKRI SEARCH 1
+
+"Contract Management" AND Negotiation AND Supplier
+  Copy search
+Search 2: IT contract management
+NAUKRI SEARCH 2
+
+("IT Procurement" OR "IT Contracts") AND (Negotiation OR Commercial)
+  Copy search
+Search 3: SOW, amendments and CCN
+NAUKRI SEARCH 3
+
+("Statement of Work" OR SOW OR Amendment OR "Change Notice") AND Contract
+  Copy search
+Search 4: Commercial contract negotiation
+NAUKRI SEARCH 4
+
+("Commercial Contract" OR "Contract Negotiation") AND (Supplier OR Vendor)
+  Copy search
+Search 5: Financial services + procurement
+NAUKRI SEARCH 5
+
+("Procurement" OR "Supplier Management") AND ("Financial Services" OR Banking OR Insurance) AND Contract
+  Copy search
+Search 6: Vendor commercial management
+NAUKRI SEARCH 6
+
+("Vendor Management" OR "Supplier Relationship Management") AND (Commercial OR Contract OR Negotiation)
+  Copy search
+Recommended Naukri filters
+Filter        Recommendation
+Experience        5–12 years
+Industry        Banking, Financial Services, Insurance, IT Services, Consulting
+Functional area        Procurement, Supply Chain, Contract Management, Vendor Management
+Designation        Contract Manager, Commercial Manager, IT Procurement Manager
+Keywords        SOW, Negotiation, Contract Lifecycle, Amendments, Supplier
+Location        As per AXA's location and work-mode requirements
+
+7. 60-second candidate calling pitch
+Use this when speaking to candidates.
+Hi [Candidate Name], this is Priyal from Black Turtle.
+
+I'm calling regarding an opportunity with AXA, one of the leading global insurance and financial services organisations.
+
+They are looking for a professional with experience in Procurement, Contract Management or Supplier Management, particularly someone who has handled third-party vendor contracts and commercial negotiations.
+
+The role primarily involves managing and negotiating contracts with IT service providers, handling documents such as Statements of Work, contract amendments and change notices, negotiating commercial terms, managing supplier relationships and coordinating with internal stakeholders to ensure contracts are executed within the required timelines and procurement guidelines.
+
+They are particularly interested in candidates with 5+ years of experience, strong commercial negotiation skills and an understanding of contractual best practices. Experience in banking, financial services, insurance or other regulated industries would be an advantage.
+
+Would this opportunity be relevant to your experience? Can I take a couple of minutes to understand your current responsibilities?
+
+
+
+
+8. Screening questions you should ask candidates
+Don't just ask whether they have procurement experience. Ask questions that establish whether they have actually negotiated contracts.
+Screening question        What you want to hear
+1. Have you independently negotiated third-party supplier contracts?        Direct negotiation experience, not just coordination.
+2. What type of contracts have you handled?        IT services agreements, SOWs, amendments, renewals, MSAs.
+3. Have you negotiated commercial terms with vendors?        Pricing, payment terms, service levels, liability, duration.
+4. Have you managed contract amendments or change notices?        Actual experience modifying existing agreements.
+5. Which IT vendors have you worked with?        TCS, Infosys, Wipro, Accenture, IBM, etc.
+6. Have you worked with Legal, Finance and senior stakeholders?        Cross-functional stakeholder management.
+7. Have you worked in BFSI, insurance or a regulated environment?        Relevant industry exposure.
+8. What is your involvement in the complete contract lifecycle?        Drafting, reviewing, negotiating, approvals and execution.
+
+9. How to identify a good CV quickly
+Strong CV indicators
+Shortlist
+- Independently negotiated vendor contracts.
+- Managed IT services agreements.
+- Drafted/reviewed SOWs and contract amendments.
+- Negotiated pricing and commercial clauses.
+- Managed contract renewals and extensions.
+- Worked with Legal, Procurement and Business teams.
+- Handled strategic or high-value suppliers.
+
+Weak CV indicators
+Avoid unless additional experience is confirmed
+- Only PO creation and invoice processing.
+- Only PR-to-PO procurement.
+- Only vendor onboarding.
+- Only operational supplier coordination.
+- Only contract administration without negotiation.
+- Only sourcing and purchase price comparisons.
+
+10. My final recruitment strategy
+I would prioritise sourcing in this order:
+1. IT Contract Management: Candidates negotiating IT service agreements, SOWs, renewals and amendments.
+2. Commercial Contract Management: Candidates handling supplier negotiations, pricing and contractual obligations.
+3. IT Procurement: Candidates with strategic sourcing plus substantial contract negotiation exposure.
+4. BFSI Vendor Management: Candidates managing commercial supplier agreements in banking or insurance.
+One important point: AXA's requirement says financial services/regulatory experience is ideal, not mandatory. So don't reject a strong IT commercial contract negotiator simply because they come from an IT services company.
+
+The three non-negotiable things I would validate are:
+- Actual third-party contract negotiation.
+- IT supplier / commercial contract exposure.
+- At least 5 years of relevant procurement, contract or supplier management experience.
+
+One thing to clarify before sourcing
+Is this AXA position based in Bangalore, and is it hybrid or completely work-from-office?
+
+That will help narrow down the location filters and identify the right candidate pool.

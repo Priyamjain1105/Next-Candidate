@@ -1,5 +1,5 @@
 from flask import render_template,request,jsonify,redirect,url_for
-from model import Club1
+from web_interface.model import Club1
 
 def register_routes(app,db):
     @app.route('/')
