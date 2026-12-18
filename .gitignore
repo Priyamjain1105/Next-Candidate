@@ -2,3 +2,4 @@ cenv/
 .env
 .gitignore
 Project_journal.md
+web_interface\.env
