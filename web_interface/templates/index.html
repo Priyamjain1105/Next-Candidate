@@ -30,7 +30,6 @@
 {% block content %}
 <div class="flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6">
 
-    <!-- Prompt Area -->
     <div id="search-container"
         class="flex-1 flex flex-col items-center justify-center py-12 transition-all duration-300">
         <div id="hero-intro" class="text-center mb-8 max-w-xl animate-fade-up">
@@ -71,7 +70,6 @@
         </div>
     </div>
 
-    <!-- Loading State -->
     <div id="loading-state" class="hidden w-full max-w-2xl mx-auto py-8">
         <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 flex items-center gap-4">
             <i data-lucide="loader-2" class="w-5 h-5 text-indigo-400 animate-spin shrink-0"></i>
@@ -82,7 +80,6 @@
         </div>
     </div>
 
-    <!-- Result View -->
     <div id="result-container" class="hidden w-full max-w-3xl mx-auto pb-16 space-y-6 animate-fade-up">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div
@@ -97,25 +94,36 @@
             </button>
         </div>
 
-        <section class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-white mb-5">
-                Role simple understanding
-            </h2>
-            <div id="result-content" class="space-y-4 text-zinc-300 text-sm sm:text-base leading-relaxed"></div>
+        <section class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 sm:p-8 space-y-5">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-white mb-4">
+                    Role simple understanding
+                </h2>
+                <div id="result-summary" class="space-y-3 text-zinc-300 text-sm sm:text-base leading-relaxed"></div>
+            </div>
+
+            <div class="pt-4 border-t border-zinc-800">
+                <h3 class="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
+                    60-Second Candidate Pitch
+                </h3>
+                <p id="result-pitch" class="text-sm sm:text-base text-zinc-300 leading-relaxed"></p>
+            </div>
         </section>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <section class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-5">
                 <h3 class="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-3">
-                    What to Probe
+                    Target Companies & Designations
                 </h3>
-                <ul id="result-screening" class="space-y-2 text-sm text-zinc-300"></ul>
+                <ul id="result-targets" class="space-y-2 pl-4 list-disc marker:text-indigo-400 text-sm text-zinc-300">
+                </ul>
             </section>
             <section class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-5">
                 <h3 class="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-3">
-                    Strong Signals
+                    Naukri Search Queries
                 </h3>
-                <ul id="result-good" class="space-y-2 text-sm text-zinc-300"></ul>
+                <ul id="result-queries" class="space-y-2 pl-4 list-disc marker:text-indigo-400 text-sm text-zinc-300">
+                </ul>
             </section>
         </div>
     </div>
@@ -134,21 +142,31 @@
     const loadingStep = document.getElementById('loading-step');
     const resultContainer = document.getElementById('result-container');
     const resultRoleTitle = document.getElementById('result-role-title');
-    const resultContent = document.getElementById('result-content');
-    const resultScreening = document.getElementById('result-screening');
-    const resultGood = document.getElementById('result-good');
+    const resultSummary = document.getElementById('result-summary');
+    const resultPitch = document.getElementById('result-pitch');
+    const resultTargets = document.getElementById('result-targets');
+    const resultQueries = document.getElementById('result-queries');
     const resetBtn = document.getElementById('reset-btn');
+
+    const escapeHtml = (s = '') => String(s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const renderList = (el, items = []) => {
+        el.innerHTML = items.length
+            ? items.map(item => `<li>${escapeHtml(item)}</li>`).join('')
+            : '<li class="text-zinc-500">None returned.</li>';
+    };
 
     document.querySelectorAll('.chip').forEach(chip => {
         chip.addEventListener('click', () => {
             roleInput.value = chip.textContent.trim();
-            form.dispatchEvent(new Event('submit'));
+            form.requestSubmit();
         });
     });
 
     resetBtn.addEventListener('click', () => {
         resultContainer.classList.add('hidden');
-        loadingState.classList.add('hidden');
         heroIntro.classList.remove('hidden');
         exampleChips.classList.remove('hidden');
         searchContainer.classList.add('flex-1', 'justify-center', 'py-12');
@@ -171,51 +189,47 @@
 
         const steps = [
             'Breaking down responsibilities in plain language',
-            'Mapping core stakeholder expectations',
-            'Drafting recruiter talking points'
+            'Finding target companies and search strings',
+            'Drafting your 60-second pitch'
         ];
         let i = 0;
         const timer = setInterval(() => {
-            i = (i + 1) % steps.length;
-            loadingStep.textContent = steps[i];
-        }, 650);
+            loadingStep.textContent = steps[++i % steps.length];
+        }, 700);
 
         try {
-            await new Promise(resolve => setTimeout(resolve, 1400));
-            clearInterval(timer);
+            const res = await fetch('/api/analyze-role', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Request failed');
 
-            resultRoleTitle.textContent = role;
-            resultContent.innerHTML = `
-                <p class="text-xs uppercase tracking-wider text-zinc-400">Understanding the role in layman language</p>
-                <p>Imagine <strong class="text-white font-medium">AXA</strong> has outsourced its IT services to companies like Accenture, TCS, Infosys, IBM or Wipro.</p>
-                <p>AXA has agreements with these vendors covering:</p>
-                <ul class="space-y-2 pl-4 list-disc marker:text-indigo-400">
-                    <li>What services they will provide.</li>
-                    <li>How much AXA will pay them.</li>
-                    <li>How long the agreement will remain valid.</li>
-                    <li>What happens if the scope of work changes.</li>
-                </ul>
-            `;
+            resultRoleTitle.textContent = data.role || role;
+            resultSummary.innerHTML = String(data.layman_summary || '')
+                .split(/\n{2,}/)
+                .filter(Boolean)
+                .map(p => `<p>${escapeHtml(p)}</p>`)
+                .join('') || '<p class="text-zinc-500">No summary returned.</p>';
 
-            resultScreening.innerHTML = `
-                <li>Experience managing IT vendor SLAs and statements of work</li>
-                <li>Handling contract renewals, pricing, and redlines</li>
-                <li>Coordinating with legal, procurement, and finance</li>
-            `;
-
-            resultGood.innerHTML = `
-                <li>Concrete examples of cost control or risk reduction</li>
-                <li>Calm negotiation with large service providers</li>
-                <li>Clear tracking when scope changes mid-contract</li>
-            `;
+            resultPitch.textContent = data.candidate_pitch_60s || 'No pitch returned.';
+            renderList(resultTargets, data.target_companies_and_designations);
+            renderList(resultQueries, data.naukri_search_query);
 
             loadingState.classList.add('hidden');
             resultContainer.classList.remove('hidden');
             lucide.createIcons();
         } catch (err) {
-            clearInterval(timer);
+            resultRoleTitle.textContent = role;
+            resultSummary.innerHTML = `<p class="text-rose-400">${escapeHtml(err.message)}</p>`;
+            resultPitch.textContent = '';
+            resultTargets.innerHTML = '';
+            resultQueries.innerHTML = '';
             loadingState.classList.add('hidden');
-            alert('Unable to generate the role brief right now.');
+            resultContainer.classList.remove('hidden');
+        } finally {
+            clearInterval(timer);
         }
     });
 </script>
