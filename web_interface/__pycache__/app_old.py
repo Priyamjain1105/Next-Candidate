@@ -8,7 +8,7 @@ from flask import Flask, jsonify, render_template, request
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-from agent import ask_agent
+from web_interface.agent_chat import ask_agent
 
 _BASE_DIR = Path(__file__).resolve().parent
 if str(_BASE_DIR) not in sys.path:

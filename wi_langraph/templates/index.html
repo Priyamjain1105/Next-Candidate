@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}Next Candidate{% endblock %}
+
+{% block head_content %}
+<style>
+    @keyframes fadeSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-up {
+        animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    .input-shell:focus-within {
+        border-color: rgba(99, 102, 241, 0.65);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6">
+
+    <div id="search-container"
+        class="flex-1 flex flex-col items-center justify-center py-12 transition-all duration-300">
+        <div id="hero-intro" class="text-center mb-8 max-w-xl animate-fade-up">
+            <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-3">
+                Understand any role before the call.
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-400">
+                Enter a job role to get a clear, plain-language briefing for your next hire.
+            </p>
+        </div>
+
+        <form id="role-form" class="w-full max-w-2xl">
+            <div
+                class="input-shell flex items-center bg-zinc-900/90 border border-zinc-800 rounded-2xl p-2 transition-all">
+                <div class="pl-3 pr-2 text-zinc-500">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </div>
+                <input type="text" id="role-input" name="role" autocomplete="off" placeholder="Enter New Job Role"
+                    class="w-full bg-transparent text-zinc-100 placeholder-zinc-500 text-sm sm:text-base py-2.5 px-2 focus:outline-none"
+                    required />
+                <button type="submit"
+                    class="shrink-0 inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-sm font-medium px-4 py-2.5 rounded-xl transition-all">
+                    <span>Explore</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </form>
+
+        <div id="example-chips" class="flex flex-wrap items-center justify-center gap-2 mt-5">
+            <button type="button"
+                class="chip text-xs px-3 py-1.5 rounded-full bg-zinc-900/70 border border-zinc-800/90 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors">
+                AXA Global Business Services - Contract Management - Bangalore
+            </button>
+            <button type="button"
+                class="chip text-xs px-3 py-1.5 rounded-full bg-zinc-900/70 border border-zinc-800/90 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors">
+                Product Manager - B2B SaaS
+            </button>
+        </div>
+    </div>
+
+    <div id="loading-state" class="hidden w-full max-w-2xl mx-auto py-8">
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 flex items-center gap-4">
+            <i data-lucide="loader-2" class="w-5 h-5 text-indigo-400 animate-spin shrink-0"></i>
+            <div class="space-y-1">
+                <p class="text-sm font-medium text-zinc-200">Preparing role brief</p>
+                <p id="loading-step" class="text-xs text-zinc-500">Breaking down responsibilities in plain language</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-container" class="hidden w-full max-w-3xl mx-auto pb-16 space-y-6 animate-fade-up">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-zinc-200">
+                <i data-lucide="briefcase" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                <span id="result-role-title"></span>
+            </div>
+            <button id="reset-btn" type="button"
+                class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-900 transition-colors">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                New Role
+            </button>
+        </div>
+
+        <section class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 sm:p-8 space-y-5">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-white mb-4">
+                    Role simple understanding
+                </h2>
+                <div id="result-summary" class="space-y-3 text-zinc-300 text-sm sm:text-base leading-relaxed"></div>
+            </div>
+
+            <div class="pt-4 border-t border-zinc-800">
+                <h3 class="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
+                    60-Second Candidate Pitch
+                </h3>
+                <p id="result-pitch" class="text-sm sm:text-base text-zinc-300 leading-relaxed"></p>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <section class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-5">
+                <h3 class="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-3">
+                    Target Companies & Designations
+                </h3>
+                <ul id="result-targets" class="space-y-2 pl-4 list-disc marker:text-indigo-400 text-sm text-zinc-300">
+                </ul>
+            </section>
+            <section class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-5">
+                <h3 class="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-3">
+                    Naukri Search Queries
+                </h3>
+                <ul id="result-queries" class="space-y-2 pl-4 list-disc marker:text-indigo-400 text-sm text-zinc-300">
+                </ul>
+            </section>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const form = document.getElementById('role-form');
+    const roleInput = document.getElementById('role-input');
+    const searchContainer = document.getElementById('search-container');
+    const heroIntro = document.getElementById('hero-intro');
+    const exampleChips = document.getElementById('example-chips');
+    const loadingState = document.getElementById('loading-state');
+    const loadingStep = document.getElementById('loading-step');
+    const resultContainer = document.getElementById('result-container');
+    const resultRoleTitle = document.getElementById('result-role-title');
+    const resultSummary = document.getElementById('result-summary');
+    const resultPitch = document.getElementById('result-pitch');
+    const resultQueries = document.getElementById('result-queries');
+    const resultTargets = document.getElementById('result-targets');
+    const resetBtn = document.getElementById('reset-btn');
+
+    const escapeHtml = (s = '') => String(s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const renderList = (el, items = []) => {
+        el.innerHTML = items.length
+            ? items.map(item => `<li>${escapeHtml(item)}</li>`).join('')
+            : '<li class="text-zinc-500">None returned.</li>';
+    };
+
+    document.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            roleInput.value = chip.textContent.trim();
+            form.requestSubmit();
+        });
+    });
+
+    resetBtn.addEventListener('click', () => {
+        resultContainer.classList.add('hidden');
+        heroIntro.classList.remove('hidden');
+        exampleChips.classList.remove('hidden');
+        searchContainer.classList.add('flex-1', 'justify-center', 'py-12');
+        searchContainer.classList.remove('pt-8', 'pb-6');
+        roleInput.value = '';
+        roleInput.focus();
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const role = roleInput.value.trim();
+        if (!role) return;
+
+        heroIntro.classList.add('hidden');
+        exampleChips.classList.add('hidden');
+        searchContainer.classList.remove('flex-1', 'justify-center', 'py-12');
+        searchContainer.classList.add('pt-8', 'pb-6');
+        resultContainer.classList.add('hidden');
+        loadingState.classList.remove('hidden');
+
+        const steps = [
+            'Breaking down responsibilities in plain language',
+            'Finding target companies and search strings',
+            'Drafting your 60-second pitch'
+        ];
+        let i = 0;
+        const timer = setInterval(() => {
+            loadingStep.textContent = steps[++i % steps.length];
+        }, 700);
+
+        try {
+            const res = await fetch('/api/analyze-role', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Request failed');
+
+            resultRoleTitle.textContent = data.role || role;
+            resultSummary.innerHTML = String(data.layman_summary || '')
+                .split(/\n{2,}/)
+                .filter(Boolean)
+                .map(p => `<p>${escapeHtml(p)}</p>`)
+                .join('') || '<p class="text-zinc-500">No summary returned.</p>';
+
+            resultPitch.textContent = data.candidate_pitch_60s || 'No pitch returned.';
+            renderList(resultTargets, data.target_companies_and_designations);
+            renderList(resultQueries, data.naukri_search_query);
+
+            loadingState.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            lucide.createIcons();
+        } catch (err) {
+            resultRoleTitle.textContent = role;
+            resultSummary.innerHTML = `<p class="text-rose-400">${escapeHtml(err.message)}</p>`;
+            resultPitch.textContent = '';
+            resultTargets.innerHTML = '';
+            resultQueries.innerHTML = '';
+            loadingState.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+        } finally {
+            clearInterval(timer);
+        }
+    });
+</script>
+{% endblock %}
