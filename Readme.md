@@ -9,6 +9,7 @@
 </a>
 
 ##### **Langraph Version:** https://wilangraph.vercel.app/
+##### **FastAPI Version:** https://next-candidate-fastapi-langraph.vercel.app/docs
 
 ## The Problem
 Recruiters often get assigned unfamiliar or niche job roles right before screening calls. Job descriptions are usually packed with jargon, making it hard to quickly tell what the person actually does, which companies to source from, or how to pitch the role on a call.
