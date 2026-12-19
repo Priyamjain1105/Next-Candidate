@@ -9,7 +9,7 @@
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "/app.py?__path=/$1"
+      "dest": "app.py"
     }
   ]
 }
