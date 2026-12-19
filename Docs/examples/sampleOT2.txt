@@ -1,0 +1,317 @@
+WTW – Senior Analyst, Procurement & Travel (Source to Pay)
+6–12 Years Experience
+ Reporting to Associate Manager
+
+
+Priyal, this role may sound like a Procurement position, but there is an important distinction: WTW is primarily looking for someone with a combination of Procurement/P2P process knowledge, Power BI reporting, automation and process improvement experience.
+
+The person should understand how procurement and payment processes work and should be capable of improving those processes through dashboards, automation and data analysis.
+
+Let's break it down from a recruitment perspective.
+1. Understanding the role in layman's language
+Imagine WTW has employees across different countries who:
+- Purchase goods and services for the company.
+- Use corporate credit cards for business expenses.
+- Book business travel.
+- Submit invoices and payment requests.
+- Need approvals and reconciliations for expenses.
+WTW needs someone who can monitor these activities, identify problems and make the entire process faster, more accurate and efficient using technology.
+
+In simple words:
+
+The candidate will analyse procurement and travel-related financial data, create Power BI dashboards, automate repetitive Excel-based activities, identify payment discrepancies and improve the overall Source-to-Pay process.
+What is Source to Pay (S2P)?
+Source to Pay is the complete process a company follows when purchasing something and paying the supplier.
+Source-to-Pay process
+1. Sourcing
+   
+   Identifying suppliers and selecting vendors.
+2. Procurement
+   
+   Raising purchase requisitions and purchase orders.
+3. Invoice Processing
+   
+   Receiving and checking supplier invoices.
+4. Payment Processing
+   
+   Processing payments to suppliers.
+5. Reconciliation & Reporting
+   
+   Checking whether payments are correct, identifying discrepancies and preparing reports.
+This role mainly focuses on improving, monitoring and automating these activities rather than independently executing every purchasing step.
+
+What will this candidate actually do?
+Responsibility        Meaning in simple language
+Power BI dashboards        Create reports showing spending, payments, exceptions and performance.
+Power Automate        Automate repetitive manual tasks and workflows.
+Advanced Excel        Analyse large datasets and identify discrepancies.
+Process improvement        Find ways to make procurement and payment activities faster.
+Exception management        Investigate invoices, payments or transactions that have problems.
+Root Cause Analysis        Find out why the same errors keep happening.
+UAT        Test new systems or automation before implementation.
+SOP documentation        Document processes so teams follow the same procedures.
+Stakeholder management        Coordinate with finance, procurement and global teams.
+Corporate card management        Analyse employee card spending, exceptions and reconciliation issues.
+
+2. What kind of candidate is WTW looking for?
+The ideal candidate is someone who has worked in a combination of:
+Ideal candidate profile
+Power BI & Reporting
+Must have
+
+Dashboard creation, KPI reporting, data analysis and management reporting.
+
+Process Improvement / Automation
+Must have
+
+Experience improving processes using Power Automate, Power Query, VBA or similar tools.
+
+Procurement / P2P / Finance Operations
+Relevant domain
+
+Knowledge of invoice processing, payment cycles, reconciliation, corporate cards and financial controls.
+
+ERP Knowledge
+Preferred
+
+SAP, Oracle or similar finance platforms.
+
+Additional Analytics
+Added advantage
+
+SQL, Python, Alteryx, VBA, RPA and AI tools.
+
+Important distinction: Do not look for traditional procurement professionals who only handle vendor negotiations, purchase orders and sourcing.
+
+Also, don't shortlist someone who is exclusively a Power BI developer with no finance, procurement or operational process exposure.
+
+You need a combination of both.
+3. Which companies should you target?
+Look for candidates working in Procurement Operations, P2P, Finance Shared Services, Procurement Transformation and Reporting & Automation teams.
+Priority 1 – Best target companies
+These companies have strong procurement, finance operations and shared services functions.
+
+
+
+
+
+
+
+
+
+
+IT Consulting & BPM
+- Accenture
+- Genpact
+- Capgemini
+- Deloitte
+- IBM
+- Cognizant
+- Infosys BPM
+- WNS
+- EXL
+- TCS
+
+
+
+
+
+
+
+
+
+
+
+
+
+Banking & Financial Services
+- JPMorgan Chase
+- Wells Fargo
+- Citi
+- HSBC
+- Barclays
+- American Express
+- BNY
+- Northern Trust
+
+
+
+
+
+
+
+
+
+
+
+
+
+MNCs & Corporate Shared Services
+- Shell
+- Siemens
+- Schneider Electric
+- Bosch
+- Honeywell
+- Unilever
+- GSK
+- PepsiCo
+- Amazon
+- Maersk
+
+
+
+My recommendation: Start with Accenture, Genpact, Capgemini, IBM, WNS, EXL, Shell, HSBC and JPMorgan. Prioritise candidates from global shared services and finance transformation teams.
+4. Which designations should you target?
+Don't restrict your search to the exact designation Senior Analyst.
+
+Search across these designations:
+Priority        Designations
+High        Senior Analyst – P2P
+High        Senior Analyst – Procurement Operations
+High        P2P Reporting Analyst
+High        Procurement Reporting Analyst
+High        Procurement Transformation Analyst
+High        Finance Transformation Analyst
+High        Process Improvement Analyst
+High        Automation Analyst – Finance
+High        Power BI Analyst – Finance Operations
+Medium        Senior Business Analyst – P2P
+Medium        Procurement Excellence Analyst
+Medium        Global Process Analyst
+Medium        Finance Operations Analyst
+Medium        S2P Analyst
+Medium        Corporate Card Analyst
+Medium        Travel & Expense Analyst
+
+Additional titles worth searching:
+- Continuous Improvement Analyst
+- Operational Excellence Analyst
+- MIS Analyst – Finance
+- Business Process Analyst
+- RPA Analyst – Finance
+- Reporting & Analytics Specialist
+Avoid targeting only Power BI Developers, Data Analysts or Procurement Buyers without checking their process exposure.
+
+5. Naukri Boolean search strings
+I would recommend running separate searches rather than combining all requirements into one Boolean string.
+Search 1 – Best combination: P2P + Power BI
+Start with this
+P2P + Power BI + Automation
+
+("P2P" OR "Source to Pay" OR "Procure to Pay" OR "S2P") AND ("Power BI") AND ("Power Automate" OR "Power Query" OR VBA OR Automation)
+ Copy search
+Search 2 – Procurement reporting
+("Procurement Operations" OR "Procurement Analytics" OR "Procurement Excellence") AND ("Power BI" OR Dashboard OR Reporting) AND (Automation OR "Process Improvement")
+ Copy search
+Search 3 – Finance operations + Automation
+("Finance Operations" OR "Finance Transformation" OR "Shared Services") AND ("Power BI") AND ("Power Automate" OR VBA OR "Power Query" OR Alteryx)
+ Copy search
+Search 4 – Corporate card + Travel & Expense
+("Corporate Card" OR "Travel and Expense" OR "T&E" OR "Expense Management") AND ("Power BI" OR Reporting OR Dashboard) AND (Automation OR Reconciliation OR "Process Improvement")
+ Copy search
+Search 5 – Process improvement + Analytics
+("Process Improvement" OR "Operational Excellence" OR "Continuous Improvement") AND ("Power BI" OR "Advanced Excel") AND (Procurement OR P2P OR Finance) AND (Automation OR UAT)
+ Copy search
+Naukri filters I recommend
+Filter        Criteria
+Experience        6–12 years
+Current designation        Senior Analyst / Business Analyst / Process Analyst
+Department        Finance / Procurement / Operations / Analytics
+Skills        Power BI, P2P, Power Automate, Advanced Excel
+Industry        IT Services, BPM, BFSI, MNCs
+Employment        Full-time
+Profile freshness        Prefer active profiles
+
+Sourcing tip: Start with Search 1 and Search 3. These are likely to give you the strongest combination of technical and process-related candidates.
+
+6. 60-second candidate pitch
+Here is how you can explain the opportunity during a screening call.
+Hi [Candidate Name], this is Priyal from Black Turtle.
+
+I'm calling regarding an opportunity with WTW for the position of Senior Analyst – Procurement & Travel, based in the Source-to-Pay function.
+
+This role is primarily focused on procurement and finance process improvement, reporting and automation.
+
+The person will be responsible for developing Power BI dashboards, automating manual processes using tools like Power Automate, Power Query and VBA, analysing procurement and corporate card transactions, and identifying operational inefficiencies.
+
+The role also involves working on reconciliation, exception management, process standardisation and automation projects while coordinating with global stakeholders.
+
+WTW is looking for someone with 6–12 years of experience, strong hands-on Power BI and Advanced Excel skills, and exposure to procurement operations, P2P or finance shared services.
+
+It's a good opportunity for someone who wants to work at the intersection of analytics, automation and process transformation.
+
+Would this opportunity be of interest to you?
+
+
+
+
+7. Screening questions to ask candidates
+These questions will help you quickly identify whether the candidate is suitable.
+Question        What you want to hear
+1. How many years of experience do you have in P2P, S2P or Procurement Operations?        Relevant process exposure
+2. Have you personally developed Power BI dashboards from scratch?        Hands-on dashboard development
+3. Which Power BI features have you used?        Power Query, DAX, data modelling, visualisation
+4. Have you worked with Power Automate, VBA or Alteryx?        Practical automation experience
+5. Have you automated any manual finance or procurement processes?        Actual automation projects and benefits
+6. Have you handled invoice reconciliation, aged items or exception management?        Financial operations knowledge
+7. Have you worked on SAP or Oracle?        ERP exposure
+8. Have you supported UAT or process transformation projects?        Change and implementation experience
+9. Have you worked with global stakeholders in an SSC/GBS environment?        Global process exposure
+
+Three important follow-up questions
+These will help you differentiate a genuine hands-on candidate from someone who has only theoretical knowledge.
+
+1. Power BI: Can you explain one dashboard you personally developed, what data it used and which KPIs it tracked?
+
+2. Automation: Can you share one example of a manual procurement or finance activity you automated? What tools did you use, and how much time did you save?
+
+3. P2P: Have you handled invoice discrepancies, payment exceptions, corporate card reconciliation or aged outstanding items? Can you explain the process?
+
+8. How to identify a good CV in 30 seconds
+Strong CV – Look for these keywords
+Power BI
+DAX
+Power Query
+Power Automate
+P2P
+S2P
+Procurement Analytics
+Advanced Excel
+VBA
+SAP
+Oracle
+Automation
+Reconciliation
+UAT
+RCA
+Process Improvement
+
+
+Red flags – Be cautious
+- Only procurement sourcing and vendor negotiations.
+- Only invoice processing or accounts payable.
+- Only MIS reporting without dashboard development.
+- Only Power BI development without business process knowledge.
+- No experience in automation or process improvements.
+
+9. My recommended candidate priority
+For this WTW requirement, I would rank profiles in this order:
+Candidate profile        Priority
+P2P + Power BI + Power Automate        Excellent
+Procurement Operations + Power BI + VBA        Excellent
+Finance Shared Services + Power BI + Automation        Excellent
+Finance Transformation + Reporting + Process Improvement        Good
+Procurement Analytics + Advanced Excel + Power BI        Good
+Pure Accounts Payable / Invoice Processing        Weak
+Pure Power BI Developer        Weak
+Pure Procurement Buyer / Sourcing        Weak
+
+
+10. Final understanding: What exactly should you source?
+If I had to simplify this entire JD into one sourcing requirement, it would be:
+
+"Find a candidate with 6–12 years of experience in P2P/Procurement Operations or Finance Shared Services, who has strong hands-on Power BI dashboard development skills, Advanced Excel and exposure to automation tools such as Power Automate, VBA or Power Query. The person should have experience in process improvement, reporting, reconciliation and operational transformation."
+
+One important sourcing strategy: Don't search exclusively for procurement candidates. Expand your search to Finance Transformation, P2P Analytics, Shared Services Reporting and Process Excellence professionals. Some of the strongest candidates may not have Procurement in their designation but may have worked extensively on procurement-related financial processes.
+
+You can share the candidates' CVs here as you source them. I'll rate each one out of 100 against this WTW JD, identify confirmed versus missing skills, and give you a clear shortlist or reject recommendation.
