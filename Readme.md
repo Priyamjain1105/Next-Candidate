@@ -8,7 +8,8 @@
 </p>
 </a>
 
-##### **Langraph Version:** https://wilangraph.vercel.app/
+##### **Langchain Version(Single prompt):** https://next-candidate.vercel.app/
+##### **Langgraph Version (Currently in Use):** https://next-candidate-hire.vercel.app/  <-- In Use
 ##### **FastAPI Version:** https://next-candidate-fastapi-langraph.vercel.app/docs
 
 ## The Problem
