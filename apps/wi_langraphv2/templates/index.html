@@ -35,6 +35,10 @@
         color: #d4d4d8;
     }
 
+    .md-body.has-subcards {
+        padding: 0.75rem !important;
+    }
+
     .md-body>*:first-child {
         margin-top: 0;
     }
@@ -45,6 +49,10 @@
 
     .md-body p {
         margin: 0.45rem 0;
+    }
+
+    .md-body hr {
+        display: none;
     }
 
     .md-body h1,
@@ -103,17 +111,33 @@
     }
 
     .code-slot-wrap {
-        position: relative;
+        border: 1px solid #27272a;
+        border-radius: 0.65rem;
+        background: #09090b;
         margin: 0.55rem 0;
+        overflow: hidden;
+    }
+
+    .code-slot-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.35rem 0.65rem;
+        background: #111115;
+        border-bottom: 1px solid #27272a;
+        font-size: 0.7rem;
+        color: #94a3b8;
     }
 
     .code-slot-wrap pre {
-        background: #09090b;
-        border: 1px solid #27272a;
-        border-radius: 0.65rem;
-        padding: 0.65rem 4.5rem 0.65rem 0.85rem;
-        overflow-x: auto;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0.7rem 0.85rem;
         margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-x: visible;
     }
 
     .code-slot-wrap pre code {
@@ -122,16 +146,15 @@
         padding: 0;
         font-size: 0.8rem;
         color: #bae6fd;
+        white-space: pre-wrap;
+        word-break: break-word;
     }
 
     .copy-code-btn {
-        position: absolute;
-        top: 0.45rem;
-        right: 0.45rem;
         font-size: 0.7rem;
-        padding: 0.2rem 0.5rem;
-        border-radius: 0.45rem;
-        background: rgba(24, 24, 27, 0.95);
+        padding: 0.18rem 0.55rem;
+        border-radius: 0.4rem;
+        background: #18181b;
         border: 1px solid #3f3f46;
         color: #e4e4e7;
         cursor: pointer;
@@ -203,6 +226,10 @@
             background: #fff !important;
         }
 
+        section>header {
+            break-after: avoid;
+        }
+
         .md-body,
         .md-body h2,
         .md-body h3,
@@ -212,9 +239,81 @@
         .pitch-body {
             color: #111 !important;
         }
+
+        .md-body th,
+        .md-body td {
+            border-color: #d4d4d8 !important;
+            background: #fff !important;
+        }
+    }
+
+
+    /* Smooth tab panel switch */
+    .tab-panel:not(.hidden) {
+        animation: panelFadeIn 0.22s ease-out forwards;
+    }
+
+    @keyframes panelFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Staggered mini-card reveal */
+    .subcard-enter {
+        opacity: 0;
+        animation: subcardSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .subcard-enter:hover {
+        border-color: rgba(129, 140, 248, 0.35);
+        transform: translateY(-1px);
+    }
+
+    @keyframes subcardSlide {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Crisp copy button feedback */
+    .copy-btn,
+    .copy-code-btn {
+        transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:active,
+    .copy-code-btn:active {
+        transform: scale(0.95);
+    }
+
+    /* Respect user accessibility preferences */
+    @media (prefers-reduced-motion: reduce) {
+
+        .animate-fade-up,
+        .tab-panel:not(.hidden),
+        .subcard-enter {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
     }
 </style>
 {% endblock %}
+
 
 {% block content %}
 <div class="flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6">
@@ -413,8 +512,12 @@
             if (pre.parentElement?.classList.contains('code-slot-wrap')) return;
             const wrapper = document.createElement('div');
             wrapper.className = 'code-slot-wrap';
-            pre.parentNode.insertBefore(wrapper, pre);
-            wrapper.appendChild(pre);
+
+            const bar = document.createElement('div');
+            bar.className = 'code-slot-bar';
+
+            const label = document.createElement('span');
+            label.textContent = 'Boolean String';
 
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -426,9 +529,16 @@
                 btn.textContent = 'Copied';
                 setTimeout(() => { btn.textContent = 'Copy'; }, 1300);
             });
-            wrapper.appendChild(btn);
+
+            bar.appendChild(label);
+            bar.appendChild(btn);
+
+            pre.parentNode.insertBefore(wrapper, pre);
+            wrapper.appendChild(bar);
+            wrapper.appendChild(pre);
         });
     };
+
 
     const renderMarkdown = (el, text = '', fallback = 'None returned.') => {
         const cleaned = cleanMarkdown(text);
@@ -436,10 +546,41 @@
             el.innerHTML = `<p class="text-zinc-500">${escapeHtml(fallback)}</p>`;
             return;
         }
-        const html = marked.parse(cleaned, { gfm: true, breaks: true });
-        el.innerHTML = DOMPurify.sanitize(html);
-        enhanceCodeBlocks(el);
+
+        // Split on Markdown horizontal rules (---, ***, ___) into separate cards
+        const sections = cleaned
+            .split(/\n\s*(?:---+|\*\*\*+|___+)\s*\n/)
+            .map(s => s.trim())
+            .filter(Boolean);
+
+        // If there are no dividers, render normally inside the single box
+        if (sections.length <= 1) {
+            const html = marked.parse(cleaned, { gfm: true, breaks: true });
+            el.innerHTML = DOMPurify.sanitize(html);
+            enhanceCodeBlocks(el);
+            return;
+        }
+
+        // Wrap each chunk in its own sub-card
+        el.innerHTML = '';
+        const stack = document.createElement('div');
+        stack.className = 'space-y-3';
+
+        sections.forEach((sectionMd, idx) => {
+            const card = document.createElement('div');
+            card.className = 'subcard-enter rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-4';
+            card.style.animationDelay = `${Math.min(idx * 55, 280)}ms`;
+            card.innerHTML = DOMPurify.sanitize(
+                marked.parse(sectionMd, { gfm: true, breaks: true })
+            );
+            enhanceCodeBlocks(card);
+            stack.appendChild(card);
+        });
+
+
+        el.appendChild(stack);
     };
+
 
     const setActiveTab = (panelId) => {
         document.querySelectorAll('.tab-btn').forEach((btn) => {
