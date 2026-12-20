@@ -1,13 +1,11 @@
 
 # Next Candidate
 > ### Help's You Prepare with your Next Candidate Hire
-<img width="1152" height="648" alt="download (3) (1)" src="https://github.com/user-attachments/assets/e31735e1-49c6-4858-bab8-9b7829249439" />
 
 <a href="https://next-candidate.vercel.app">
-<p align="middle">
- <img width="1152" height="648" alt="download (3) (1)" src="https://github.com/user-attachments/assets/0657320c-b14d-470c-98de-aa89177dc949" />
-</p>
+<img width="1152" height="648" alt="download (3) (1)" src="https://github.com/user-attachments/assets/e31735e1-49c6-4858-bab8-9b7829249439" />
 </a>
+
 
 ##### **Langchain Version(Single prompt):** https://next-candidate.vercel.app/
 ##### **Langgraph Version (Currently in Use):** https://next-candidate-hire.vercel.app/  <-- In Use
