@@ -55,7 +55,7 @@ Formatting & scope rules:
 """
 
 NAUKRI_SYSTEM = """
-You are a Boolean sourcing expert. Generate at least 5 practical Naukri.com Boolean search
+You are a Boolean sourcing expert. Generate at least 5 practical Naukri.com Boolean search, 3 linkedin Search, 3 foundit Search
 strings and keyword combinations tailored to the role and summary provided.
 
 Formatting & scope rules:
@@ -74,6 +74,7 @@ description, and you will also receive the role's detailed summary in the user m
 Note:
 - The Speech should be highly relevent to the given role
 - If the role is specfic to domain mention the requiered domain, example swe worked in health or bfsi
+- Do not mention the budget in the speech
 
 Formatting & scope rules:
 - Respond in clean Markdown only.
