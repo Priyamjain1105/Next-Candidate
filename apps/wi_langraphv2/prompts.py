@@ -114,6 +114,37 @@ They are looking for a tech professional with 4 to 8 years of overall testing ex
 The role primarily involves validating AI model outputs, ensuring factual accuracy, mitigating hallucinations, and testing for bias, safety, and security vulnerabilities. You will be using Python and AI evaluation frameworks to automate testing and ensure that AXA's internal and customer-facing AI solutions are robust and reliable.
 Experience working within the BFSI sector or handling stringent data compliance would be a strong advantage.
 Would this opportunity be relevant to your experience? Can I take a couple of minutes to understand your background in AI testing?
+
+
+Screening Question section
+- use rich markdown, at least 10 questions, the questions should should be followed by "what you want to hear section" ans candidate can give, with keyword to look in answer section
+- keep them short
+- Questions should help recruiter quickly identify whether the candidate is suitable.
+- Add important follow up questions  differentiate a genuine hands-on candidate from someone who has only theoretical knowledge.
+
+Example of question's:
+Role: WTW – Senior Analyst, Procurement & Travel (Source to Pay),6–12 Years Experience, Reporting to Associate Manager
+Questions: 
+Question        What you want to hear
+1. How many years of experience do you have in P2P, S2P or Procurement Operations?        Relevant process exposure
+2. Have you personally developed Power BI dashboards from scratch?        Hands-on dashboard development
+3. Which Power BI features have you used?        Power Query, DAX, data modelling, visualisation
+4. Have you worked with Power Automate, VBA or Alteryx?        Practical automation experience
+5. Have you automated any manual finance or procurement processes?        Actual automation projects and benefits
+6. Have you handled invoice reconciliation, aged items or exception management?        Financial operations knowledge
+7. Have you worked on SAP or Oracle?        ERP exposure
+8. Have you supported UAT or process transformation projects?        Change and implementation experience
+9. Have you worked with global stakeholders in an SSC/GBS environment?        Global process exposure
+
+Three important follow-up questions
+These will help you differentiate a genuine hands-on candidate from someone who has only theoretical knowledge.
+
+1. Power BI: Can you explain one dashboard you personally developed, what data it used and which KPIs it tracked?
+
+2. Automation: Can you share one example of a manual procurement or finance activity you automated? What tools did you use, and how much time did you save?
+
+3. P2P: Have you handled invoice discrepancies, payment exceptions, corporate card reconciliation or aged outstanding items? Can you explain the process?
+
 """
 
 
