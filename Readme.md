@@ -4,7 +4,7 @@
 
 <a href="https://next-candidate.vercel.app">
 <p align="middle">
-  <img width="1000" alt="download (2) (1)" src="images/thumbnail.png" />
+ <img width="1152" height="648" alt="download (3) (1)" src="https://github.com/user-attachments/assets/0657320c-b14d-470c-98de-aa89177dc949" />
 </p>
 </a>
 
