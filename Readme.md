@@ -2,7 +2,7 @@
 # Next Candidate
 > ### Help's You Prepare with your Next Candidate Hire
 
-<a href="https://next-candidate.vercel.app">
+<a href="https://next-candidate-hire.vercel.app/">
 <img width="1000"  alt="download (3) (1)" src="https://github.com/user-attachments/assets/e31735e1-49c6-4858-bab8-9b7829249439" />
 </a>
 
