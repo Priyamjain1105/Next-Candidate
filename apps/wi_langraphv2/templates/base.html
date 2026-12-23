@@ -86,13 +86,27 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-zinc-200/80 bg-white/60 py-5 mt-auto">
+    <footer class="border-t border-zinc-200/80 bg-white/70 backdrop-blur-md py-5 mt-auto">
         <div
-            class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
-            <p>&copy; 2026 Next Candidate</p>
-            <p>Help's You Prepare with your Next Candidate Hire</p>
+            class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[12px] text-zinc-500">
+            <!-- Left: Brand & Tagline -->
+            <div class="flex items-center gap-2 text-center sm:text-left">
+                <span class="font-medium text-zinc-800">&copy; 2026 Next Candidate</span>
+                <span class="hidden sm:inline text-zinc-300" aria-hidden="true">|</span>
+                <span class="hidden sm:inline text-zinc-500">Prepare smarter for every hire</span>
+            </div>
+
+            <!-- Right: Quiet attribution -->
+            <p class="text-zinc-500">
+                Built by
+                <span class="font-medium text-zinc-700">Priyal Jain</span>
+                <span class="text-zinc-400">&amp;</span>
+                <span class="font-medium text-zinc-700">Priyam Jain</span>
+            </p>
         </div>
     </footer>
+
+
 
     <script>
         lucide.createIcons();
