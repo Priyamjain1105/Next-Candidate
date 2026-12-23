@@ -6,10 +6,18 @@
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 <style>
+    :root {
+        --surface-card: rgba(255, 255, 255, 0.92);
+        --surface-subtle: #f8fafc;
+        --border-hairline: rgba(228, 228, 231, 0.9);
+        --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04), 0 10px 26px -18px rgba(15, 23, 42, 0.22);
+        --shadow-elevated: 0 14px 34px -18px rgba(79, 70, 229, 0.24), 0 4px 12px -4px rgba(9, 9, 11, 0.06);
+    }
+
     @keyframes fadeSlideUp {
         from {
             opacity: 0;
-            transform: translateY(8px);
+            transform: translateY(10px);
         }
 
         to {
@@ -19,20 +27,73 @@
     }
 
     .animate-fade-up {
-        animation: fadeSlideUp 0.28s ease-out forwards;
+        animation: fadeSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Elevated search shell with subtle indigo sheen */
+    .input-shell {
+        box-shadow: var(--shadow-card);
     }
 
     .input-shell:focus-within {
-        border-color: rgba(129, 140, 248, 0.7);
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+        border-color: rgba(79, 70, 229, 0.65);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14), var(--shadow-elevated);
+    }
+
+    /* Segmented tab bar */
+    .tab-bar-shell {
+        background: rgba(244, 244, 245, 0.85);
+        border: 1px solid rgba(228, 228, 231, 0.95);
+        box-shadow: inset 0 1px 1px rgba(9, 9, 11, 0.03);
+    }
+
+    .tab-btn {
+        position: relative;
+        border: 1px solid transparent;
+    }
+
+    .tab-btn[aria-selected="true"] {
+        background: #ffffff;
+        color: #18181b;
+        border-color: rgba(228, 228, 231, 0.9);
+        box-shadow: 0 1px 3px rgba(9, 9, 11, 0.07), 0 1px 2px rgba(9, 9, 11, 0.04);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-dot {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .tab-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 9999px;
+        opacity: 0;
+        transform: scale(0.4);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    /* Result card surfaces */
+    .result-panel {
+        background: var(--surface-card);
+        border: 1px solid var(--border-hairline);
+        box-shadow: var(--shadow-card);
+        backdrop-filter: blur(10px);
+    }
+
+    .panel-header {
+        background: linear-gradient(180deg, #fafafa 0%, #f4f4f6 100%);
+    }
+
+    .panel-header-pitch {
+        background: linear-gradient(180deg, #ecfdf5 0%, #e6f9f0 100%);
     }
 
     /* Compact, recruiter-friendly Markdown rhythm */
     .md-body {
         font-size: 0.875rem;
-        /* 14px */
-        line-height: 1.58;
-        color: #d4d4d8;
+        line-height: 1.62;
+        color: #3f3f46;
     }
 
     .md-body.has-subcards {
@@ -48,7 +109,7 @@
     }
 
     .md-body p {
-        margin: 0.45rem 0;
+        margin: 0.5rem 0;
     }
 
     .md-body hr {
@@ -59,25 +120,28 @@
     .md-body h2,
     .md-body h3,
     .md-body h4 {
-        color: #f4f4f5;
+        color: #18181b;
         font-weight: 600;
-        margin: 0.85rem 0 0.3rem;
-        letter-spacing: -0.01em;
+        margin: 0.9rem 0 0.35rem;
+        letter-spacing: -0.015em;
     }
 
     .md-body h2 {
-        font-size: 0.95rem;
+        font-size: 0.975rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
     }
 
     .md-body h3 {
         font-size: 0.875rem;
-        color: #e4e4e7;
+        color: #27272a;
     }
 
     .md-body ul,
     .md-body ol {
-        margin: 0.35rem 0;
-        padding-left: 1.15rem;
+        margin: 0.4rem 0;
+        padding-left: 1.2rem;
     }
 
     .md-body ul {
@@ -89,51 +153,57 @@
     }
 
     .md-body li {
-        margin: 0.2rem 0;
+        margin: 0.25rem 0;
     }
 
     .md-body li::marker {
-        color: #818cf8;
+        color: #4f46e5;
+        font-weight: 600;
     }
 
     .md-body strong {
-        color: #fafafa;
+        color: #09090b;
         font-weight: 600;
     }
 
     .md-body code {
-        background: rgba(39, 39, 42, 0.85);
-        border: 1px solid rgba(63, 63, 70, 0.7);
-        padding: 0.08rem 0.32rem;
-        border-radius: 0.35rem;
-        font-size: 0.8rem;
-        color: #c7d2fe;
+        background: #eef2ff;
+        border: 1px solid #e0e7ff;
+        padding: 0.1rem 0.36rem;
+        border-radius: 0.375rem;
+        font-size: 0.79rem;
+        color: #3730a3;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
+    /* Boolean query card */
     .code-slot-wrap {
-        border: 1px solid #27272a;
-        border-radius: 0.65rem;
-        background: #09090b;
-        margin: 0.55rem 0;
+        border: 1px solid #dbeafe;
+        border-radius: 0.75rem;
+        background: linear-gradient(180deg, #f8fbff 0%, #f1f5f9 100%);
+        margin: 0.65rem 0;
         overflow: hidden;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .code-slot-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0.35rem 0.65rem;
-        background: #111115;
-        border-bottom: 1px solid #27272a;
+        padding: 0.42rem 0.75rem;
+        background: rgba(255, 255, 255, 0.75);
+        border-bottom: 1px solid #e2e8f0;
         font-size: 0.7rem;
-        color: #94a3b8;
+        font-weight: 500;
+        color: #0369a1;
+        letter-spacing: 0.01em;
     }
 
     .code-slot-wrap pre {
         background: transparent;
         border: none;
         border-radius: 0;
-        padding: 0.7rem 0.85rem;
+        padding: 0.8rem 0.9rem;
         margin: 0;
         white-space: pre-wrap;
         word-break: break-word;
@@ -144,58 +214,123 @@
         background: transparent;
         border: none;
         padding: 0;
-        font-size: 0.8rem;
-        color: #bae6fd;
+        font-size: 0.81rem;
+        line-height: 1.55;
+        color: #0f172a;
         white-space: pre-wrap;
         word-break: break-word;
     }
 
     .copy-code-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
         font-size: 0.7rem;
-        padding: 0.18rem 0.55rem;
-        border-radius: 0.4rem;
-        background: #18181b;
-        border: 1px solid #3f3f46;
-        color: #e4e4e7;
+        font-weight: 500;
+        padding: 0.22rem 0.6rem;
+        border-radius: 0.45rem;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #1e293b;
         cursor: pointer;
     }
 
     .copy-code-btn:hover {
-        background: #27272a;
+        background: #eff6ff;
+        border-color: #93c5fd;
+        color: #1d4ed8;
     }
 
+    .copy-code-btn.is-copied,
+    .copy-btn.is-copied {
+        background: #ecfdf5 !important;
+        border-color: #6ee7b7 !important;
+        color: #047857 !important;
+    }
+
+    /* Tables */
     .md-body table {
         width: 100%;
-        border-collapse: collapse;
-        margin: 0.55rem 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 0.6rem 0;
         font-size: 0.8125rem;
-        /* 13px */
+        border: 1px solid #e4e4e7;
+        border-radius: 0.65rem;
+        overflow: hidden;
     }
 
     .md-body th,
     .md-body td {
-        border: 1px solid #27272a;
-        padding: 0.45rem 0.6rem;
+        border-bottom: 1px solid #e4e4e7;
+        border-right: 1px solid #f1f5f9;
+        padding: 0.52rem 0.7rem;
         text-align: left;
         vertical-align: top;
     }
 
+    .md-body th:last-child,
+    .md-body td:last-child {
+        border-right: none;
+    }
+
+    .md-body tr:last-child td {
+        border-bottom: none;
+    }
+
     .md-body th {
-        background: rgba(39, 39, 42, 0.7);
-        color: #f4f4f5;
+        background: #f8fafc;
+        color: #18181b;
         font-weight: 600;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .md-body tbody tr:hover td {
+        background: rgba(238, 242, 255, 0.35);
     }
 
     .pitch-body {
-        font-size: 0.925rem;
-        line-height: 1.68;
-        color: #f4f4f5;
+        font-size: 0.9375rem;
+        line-height: 1.72;
+        color: #18181b;
     }
 
-    .tab-btn[aria-selected="true"] {
-        background: rgba(99, 102, 241, 0.16);
-        color: #eef2ff;
-        border-color: rgba(129, 140, 248, 0.45);
+    /* Shimmer skeleton for loading */
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+
+        100% {
+            background-position: 200% 0;
+        }
+    }
+
+    .skeleton-line {
+        height: 0.75rem;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.4s ease-in-out infinite;
+    }
+
+    /* Toast feedback */
+    .toast-pill {
+        position: fixed;
+        bottom: 1.25rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(16px);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 60;
+        transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-pill.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
     }
 
     @media print {
@@ -206,7 +341,8 @@
         #print-btn,
         #tab-bar,
         .copy-btn,
-        .copy-code-btn {
+        .copy-code-btn,
+        #toast-pill {
             display: none !important;
         }
 
@@ -224,6 +360,7 @@
             break-inside: avoid;
             border-color: #d4d4d8 !important;
             background: #fff !important;
+            box-shadow: none !important;
         }
 
         section>header {
@@ -247,10 +384,9 @@
         }
     }
 
-
     /* Smooth tab panel switch */
     .tab-panel:not(.hidden) {
-        animation: panelFadeIn 0.22s ease-out forwards;
+        animation: panelFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes panelFadeIn {
@@ -269,11 +405,12 @@
     .subcard-enter {
         opacity: 0;
         animation: subcardSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        transition: border-color 0.18s ease, transform 0.18s ease;
+        transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .subcard-enter:hover {
-        border-color: rgba(129, 140, 248, 0.35);
+        border-color: rgba(79, 70, 229, 0.32);
+        box-shadow: 0 6px 18px -12px rgba(79, 70, 229, 0.28);
         transform: translateY(-1px);
     }
 
@@ -289,10 +426,9 @@
         }
     }
 
-    /* Crisp copy button feedback */
     .copy-btn,
     .copy-code-btn {
-        transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+        transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .copy-btn:active,
@@ -300,12 +436,12 @@
         transform: scale(0.95);
     }
 
-    /* Respect user accessibility preferences */
     @media (prefers-reduced-motion: reduce) {
 
         .animate-fade-up,
         .tab-panel:not(.hidden),
-        .subcard-enter {
+        .subcard-enter,
+        .skeleton-line {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
@@ -321,57 +457,87 @@
     <!-- Search / Hero -->
     <div id="search-container"
         class="flex-1 flex flex-col items-center justify-center py-10 transition-all duration-200">
-        <div id="hero-intro" class="text-center mb-7 max-w-lg animate-fade-up">
+        <div id="hero-intro" class="text-center mb-7 max-w-xl animate-fade-up">
             <div
-                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-[11px] font-medium mb-3">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-indigo-200/90 shadow-xs text-indigo-700 text-[11px] font-medium mb-3.5">
+                <span class="relative flex h-2 w-2">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
                 Recruiter Prep in One Click
             </div>
-            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-2">
-                Prep for the call in 10 seconds.
+            <h1 class="text-3xl sm:text-[2.35rem] font-semibold tracking-tight text-zinc-900 leading-[1.15] mb-2.5">
+                Prep for the call in <span
+                    class="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-500 bg-clip-text text-transparent">10
+                    seconds.</span>
             </h1>
-            <p class="text-xs sm:text-sm text-zinc-400">
-                Role brief, call script, target companies, and Naukri Boolean strings—ready to copy.
+            <p class="text-xs sm:text-sm text-zinc-600 max-w-md mx-auto">
+                Role brief, call script, target companies, and Naukri Boolean strings—structured and ready to copy.
             </p>
         </div>
 
         <form id="role-form" class="w-full max-w-2xl">
             <div
-                class="input-shell flex items-center bg-zinc-900/90 border border-zinc-800 rounded-xl p-1.5 transition-all">
-                <div class="pl-3 pr-2 text-zinc-500">
+                class="input-shell flex items-center bg-white border border-zinc-200/95 rounded-2xl p-1.5 transition-all">
+                <div class="pl-3.5 pr-2 text-zinc-400 flex items-center">
                     <i data-lucide="search" class="w-4 h-4"></i>
                 </div>
                 <input type="text" id="role-input" name="role" autocomplete="off"
                     placeholder="Role, company &amp; city (e.g., AXA - Contract Management - Bangalore)"
-                    class="w-full bg-transparent text-zinc-100 placeholder-zinc-500 text-sm py-2 px-1.5 focus:outline-none"
+                    class="w-full bg-transparent text-zinc-900 placeholder-zinc-400 text-sm py-2.5 px-1.5 focus:outline-none"
                     required />
+                <button type="button" id="clear-input-btn" title="Clear"
+                    class="hidden mr-1 p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
                 <button type="submit"
-                    class="shrink-0 inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition-all">
+                    class="shrink-0 inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm shadow-indigo-600/20 transition-all">
                     <span>Explore</span>
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
         </form>
 
-        <div id="example-chips" class="flex flex-wrap items-center justify-center gap-2 mt-4">
+        <div id="example-chips" class="flex flex-wrap items-center justify-center gap-2 mt-4 max-w-2xl">
+            <span class="text-[11px] font-medium text-zinc-400 mr-0.5">Try:</span>
             <button type="button"
-                class="chip text-[11px] px-3 py-1 rounded-full bg-zinc-900/70 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors">
-                AXA Global Business Services - Contract Management - Bangalore
+                class="chip group inline-flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-full bg-white/90 border border-zinc-200/90 text-zinc-600 hover:text-indigo-700 hover:border-indigo-300 hover:bg-indigo-50/50 shadow-2xs transition-all">
+                <i data-lucide="sparkles" class="w-3 h-3 text-indigo-500/80 group-hover:text-indigo-600"></i>
+                <span>AXA Global Business Services - Contract Management - Bangalore</span>
             </button>
             <button type="button"
-                class="chip text-[11px] px-3 py-1 rounded-full bg-zinc-900/70 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors">
-                WTW - Senior Analyst, Procurement &amp; Travel (Source to Pay) - Mumbai
+                class="chip group inline-flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-full bg-white/90 border border-zinc-200/90 text-zinc-600 hover:text-indigo-700 hover:border-indigo-300 hover:bg-indigo-50/50 shadow-2xs transition-all">
+                <i data-lucide="sparkles" class="w-3 h-3 text-indigo-500/80 group-hover:text-indigo-600"></i>
+                <span>WTW - Senior Analyst, Procurement &amp; Travel (Source to Pay) - Mumbai</span>
             </button>
         </div>
     </div>
 
-    <!-- Loading -->
-    <div id="loading-state" class="hidden w-full max-w-xl mx-auto py-8">
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-4 flex items-center gap-3">
-            <i data-lucide="loader-2" class="w-4 h-4 text-indigo-400 animate-spin shrink-0"></i>
-            <div>
-                <p class="text-xs sm:text-sm font-medium text-zinc-200">Building recruiter playbook</p>
-                <p id="loading-step" class="text-[11px] text-zinc-500">Summarizing role &amp; responsibilities</p>
+    <!-- Loading (Skeleton + Progress Step) -->
+    <div id="loading-state" class="hidden w-full max-w-2xl mx-auto py-8">
+        <div class="result-panel rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center">
+                        <i data-lucide="loader-2" class="w-4 h-4 text-indigo-600 animate-spin"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold text-zinc-900">Building recruiter playbook</p>
+                        <p id="loading-step" class="text-[11px] text-zinc-500">Summarizing role &amp; responsibilities
+                        </p>
+                    </div>
+                </div>
+                <span
+                    class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                    AI Draft
+                </span>
+            </div>
+            <div class="space-y-2.5 pt-1">
+                <div class="skeleton-line w-11/12"></div>
+                <div class="skeleton-line w-4/5"></div>
+                <div class="skeleton-line w-2/3"></div>
             </div>
         </div>
     </div>
@@ -379,102 +545,134 @@
     <!-- Results -->
     <div id="result-container" class="hidden w-full mx-auto pb-14 space-y-4 animate-fade-up">
         <!-- Context Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-0.5">
             <div class="flex items-center gap-2 min-w-0">
                 <span
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-zinc-100 truncate">
-                    <i data-lucide="briefcase" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-zinc-200/90 shadow-2xs text-xs sm:text-sm font-medium text-zinc-900 truncate">
+                    <span
+                        class="w-5 h-5 rounded-md bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                    </span>
                     <span id="result-role-title" class="truncate"></span>
                 </span>
             </div>
             <div class="flex items-center gap-1.5">
                 <button id="print-btn" type="button"
-                    class="inline-flex items-center gap-1 text-xs text-zinc-300 hover:text-white px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-900 transition-colors">
-                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 hover:text-zinc-900 px-3 py-1.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 shadow-2xs transition-colors">
+                    <i data-lucide="printer" class="w-3.5 h-3.5 text-zinc-500"></i>
                     Export PDF
                 </button>
                 <button id="reset-btn" type="button"
-                    class="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white px-2.5 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-900 transition-colors">
+                    class="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 hover:text-indigo-800 px-3 py-1.5 rounded-xl border border-indigo-200/80 bg-indigo-50/70 hover:bg-indigo-100/70 transition-colors">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                     New Role
                 </button>
             </div>
         </div>
 
-        <!-- Action Tabs -->
-        <div id="tab-bar" role="tablist" class="flex flex-wrap items-center gap-1.5">
+        <!-- Action Tabs (Segmented Rail) -->
+        <div id="tab-bar" role="tablist" class="tab-bar-shell rounded-2xl p-1 flex flex-wrap items-center gap-1">
             <button type="button" role="tab" aria-selected="true" data-tab="panel-brief"
-                class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 text-xs font-medium text-zinc-300 hover:text-white transition-colors">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-indigo-400"></i>
+                class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-600 hover:text-zinc-900 transition-all">
+                <span class="tab-dot bg-indigo-600"></span>
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-indigo-600"></i>
                 Role Brief
             </button>
             <button type="button" role="tab" aria-selected="false" data-tab="panel-pitch"
-                class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 text-xs font-medium text-zinc-300 hover:text-white transition-colors">
-                <i data-lucide="phone-call" class="w-3.5 h-3.5 text-emerald-400"></i>
-                60s Pitch & Screening Question's
+                class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-600 hover:text-zinc-900 transition-all">
+                <span class="tab-dot bg-emerald-600"></span>
+                <i data-lucide="phone-call" class="w-3.5 h-3.5 text-emerald-600"></i>
+                60s Pitch &amp; Screening Questions
             </button>
             <button type="button" role="tab" aria-selected="false" data-tab="panel-targets"
-                class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 text-xs font-medium text-zinc-300 hover:text-white transition-colors">
-                <i data-lucide="building-2" class="w-3.5 h-3.5 text-amber-400"></i>
+                class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-600 hover:text-zinc-900 transition-all">
+                <span class="tab-dot bg-amber-600"></span>
+                <i data-lucide="building-2" class="w-3.5 h-3.5 text-amber-600"></i>
                 Target Companies
             </button>
             <button type="button" role="tab" aria-selected="false" data-tab="panel-queries"
-                class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 text-xs font-medium text-zinc-300 hover:text-white transition-colors">
-                <i data-lucide="terminal" class="w-3.5 h-3.5 text-sky-400"></i>
+                class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-600 hover:text-zinc-900 transition-all">
+                <span class="tab-dot bg-sky-600"></span>
+                <i data-lucide="terminal" class="w-3.5 h-3.5 text-sky-600"></i>
                 Naukri Boolean
             </button>
         </div>
 
         <!-- Tab 1: Brief -->
-        <section id="panel-brief" class="tab-panel bg-zinc-900/70 border border-zinc-800/90 rounded-xl overflow-hidden">
-            <header class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800/80 bg-zinc-950/40">
-                <span class="text-xs font-medium text-indigo-300">Role Simple Understanding</span>
+        <section id="panel-brief" class="tab-panel result-panel rounded-2xl overflow-hidden">
+            <header
+                class="panel-header flex items-center justify-between px-4 sm:px-5 py-3 border-b border-zinc-200/80">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                    <span class="text-xs font-semibold text-zinc-800">Role Simple Understanding</span>
+                </div>
                 <button type="button" data-copy-slot="result-summary"
-                    class="copy-btn text-[11px] px-2 py-0.5 rounded border border-zinc-700/80 text-zinc-300 hover:bg-zinc-800">
-                    Copy
+                    class="copy-btn inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 hover:border-zinc-300">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span>Copy</span>
                 </button>
             </header>
-            <div id="result-summary" class="md-body p-4 sm:p-5 overflow-x-auto"></div>
+            <div id="result-summary" class="md-body p-4 sm:p-6 overflow-x-auto"></div>
         </section>
 
         <!-- Tab 2: Pitch -->
         <section id="panel-pitch"
-            class="tab-panel hidden bg-zinc-900/70 border border-emerald-500/20 rounded-xl overflow-hidden">
-            <header class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800/80 bg-emerald-950/20">
-                <span class="text-xs font-medium text-emerald-300">Call Script (Read Aloud)</span>
+            class="tab-panel hidden result-panel border-emerald-200/90 rounded-2xl overflow-hidden">
+            <header
+                class="panel-header-pitch flex items-center justify-between px-4 sm:px-5 py-3 border-b border-emerald-200/80">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                    <span class="text-xs font-semibold text-emerald-900">Call Script (Read Aloud)</span>
+                </div>
                 <button type="button" data-copy-slot="result-pitch"
-                    class="copy-btn text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-200 hover:bg-emerald-500/25">
-                    Copy Script
+                    class="copy-btn inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white/90 border border-emerald-300/80 text-emerald-800 hover:bg-emerald-50">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span>Copy Script</span>
                 </button>
             </header>
-            <div id="result-pitch" class="md-body pitch-body p-4 sm:p-5 overflow-x-auto"></div>
+            <div id="result-pitch" class="md-body pitch-body p-4 sm:p-6 overflow-x-auto"></div>
         </section>
 
         <!-- Tab 3: Targets -->
-        <section id="panel-targets"
-            class="tab-panel hidden bg-zinc-900/70 border border-zinc-800/90 rounded-xl overflow-hidden">
-            <header class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800/80 bg-zinc-950/40">
-                <span class="text-xs font-medium text-amber-300">Target Companies &amp; Designations</span>
+        <section id="panel-targets" class="tab-panel hidden result-panel rounded-2xl overflow-hidden">
+            <header
+                class="panel-header flex items-center justify-between px-4 sm:px-5 py-3 border-b border-zinc-200/80">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span class="text-xs font-semibold text-zinc-800">Target Companies &amp; Designations</span>
+                </div>
                 <button type="button" data-copy-slot="result-targets"
-                    class="copy-btn text-[11px] px-2 py-0.5 rounded border border-zinc-700/80 text-zinc-300 hover:bg-zinc-800">
-                    Copy
+                    class="copy-btn inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 hover:border-zinc-300">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span>Copy</span>
                 </button>
             </header>
-            <div id="result-targets" class="md-body p-4 sm:p-5 overflow-x-auto"></div>
+            <div id="result-targets" class="md-body p-4 sm:p-6 overflow-x-auto"></div>
         </section>
 
         <!-- Tab 4: Naukri Boolean -->
-        <section id="panel-queries"
-            class="tab-panel hidden bg-zinc-900/70 border border-zinc-800/90 rounded-xl overflow-hidden">
-            <header class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800/80 bg-zinc-950/40">
-                <span class="text-xs font-medium text-sky-300">Naukri Boolean Search Strings</span>
+        <section id="panel-queries" class="tab-panel hidden result-panel rounded-2xl overflow-hidden">
+            <header
+                class="panel-header flex items-center justify-between px-4 sm:px-5 py-3 border-b border-zinc-200/80">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                    <span class="text-xs font-semibold text-zinc-800">Naukri Boolean Search Strings</span>
+                </div>
                 <button type="button" data-copy-slot="result-queries"
-                    class="copy-btn text-[11px] px-2 py-0.5 rounded border border-zinc-700/80 text-zinc-300 hover:bg-zinc-800">
-                    Copy All
+                    class="copy-btn inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 hover:border-zinc-300">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span>Copy All</span>
                 </button>
             </header>
-            <div id="result-queries" class="md-body p-4 sm:p-5 overflow-x-auto"></div>
+            <div id="result-queries" class="md-body p-4 sm:p-6 overflow-x-auto"></div>
         </section>
+    </div>
+
+    <!-- Subtle Floating Toast -->
+    <div id="toast-pill" role="status" aria-live="polite"
+        class="toast-pill inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-zinc-900 text-white text-xs font-medium shadow-lg">
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
+        <span id="toast-text">Copied to clipboard</span>
     </div>
 
 </div>
@@ -484,6 +682,7 @@
 <script>
     const form = document.getElementById('role-form');
     const roleInput = document.getElementById('role-input');
+    const clearInputBtn = document.getElementById('clear-input-btn');
     const searchContainer = document.getElementById('search-container');
     const heroIntro = document.getElementById('hero-intro');
     const exampleChips = document.getElementById('example-chips');
@@ -497,6 +696,26 @@
     const resultQueries = document.getElementById('result-queries');
     const resetBtn = document.getElementById('reset-btn');
     const printBtn = document.getElementById('print-btn');
+    const toastPill = document.getElementById('toast-pill');
+    const toastText = document.getElementById('toast-text');
+
+    let toastTimer = null;
+    const showToast = (msg = 'Copied to clipboard') => {
+        toastText.textContent = msg;
+        toastPill.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastPill.classList.remove('show'), 1600);
+    };
+
+    const syncClearBtn = () => {
+        clearInputBtn.classList.toggle('hidden', !roleInput.value.trim());
+    };
+    roleInput.addEventListener('input', syncClearBtn);
+    clearInputBtn.addEventListener('click', () => {
+        roleInput.value = '';
+        syncClearBtn();
+        roleInput.focus();
+    });
 
     const escapeHtml = (s = '') => String(s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -506,6 +725,17 @@
         .trim()
         .replace(/^```(?:markdown|md)?\s*\n/i, '')
         .replace(/\n```\s*$/i, '');
+
+    const setCopyFeedback = (btn, labelText = 'Copied') => {
+        const labelEl = btn.querySelector('span') || btn;
+        const original = labelEl.textContent;
+        btn.classList.add('is-copied');
+        labelEl.textContent = labelText;
+        setTimeout(() => {
+            btn.classList.remove('is-copied');
+            labelEl.textContent = original;
+        }, 1350);
+    };
 
     const enhanceCodeBlocks = (container) => {
         container.querySelectorAll('pre').forEach((pre) => {
@@ -517,17 +747,18 @@
             bar.className = 'code-slot-bar';
 
             const label = document.createElement('span');
-            label.textContent = 'Boolean String';
+            label.className = 'inline-flex items-center gap-1.5';
+            label.innerHTML = '<i data-lucide="code-2" class="w-3.5 h-3.5"></i>Boolean String';
 
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'copy-code-btn';
-            btn.textContent = 'Copy';
+            btn.innerHTML = '<i data-lucide="copy" class="w-3 h-3"></i><span>Copy</span>';
             btn.addEventListener('click', async () => {
                 const codeText = pre.querySelector('code')?.innerText || pre.innerText || '';
                 await navigator.clipboard.writeText(codeText.trim());
-                btn.textContent = 'Copied';
-                setTimeout(() => { btn.textContent = 'Copy'; }, 1300);
+                setCopyFeedback(btn, 'Copied');
+                showToast('Boolean string copied');
             });
 
             bar.appendChild(label);
@@ -539,21 +770,19 @@
         });
     };
 
-
     const renderMarkdown = (el, text = '', fallback = 'None returned.') => {
         const cleaned = cleanMarkdown(text);
+        el.classList.remove('has-subcards');
         if (!cleaned) {
-            el.innerHTML = `<p class="text-zinc-500">${escapeHtml(fallback)}</p>`;
+            el.innerHTML = `<p class="text-zinc-400">${escapeHtml(fallback)}</p>`;
             return;
         }
 
-        // Split on Markdown horizontal rules (---, ***, ___) into separate cards
         const sections = cleaned
             .split(/\n\s*(?:---+|\*\*\*+|___+)\s*\n/)
             .map(s => s.trim())
             .filter(Boolean);
 
-        // If there are no dividers, render normally inside the single box
         if (sections.length <= 1) {
             const html = marked.parse(cleaned, { gfm: true, breaks: true });
             el.innerHTML = DOMPurify.sanitize(html);
@@ -561,14 +790,14 @@
             return;
         }
 
-        // Wrap each chunk in its own sub-card
+        el.classList.add('has-subcards');
         el.innerHTML = '';
         const stack = document.createElement('div');
         stack.className = 'space-y-3';
 
         sections.forEach((sectionMd, idx) => {
             const card = document.createElement('div');
-            card.className = 'subcard-enter rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-4';
+            card.className = 'subcard-enter rounded-xl border border-zinc-200/90 bg-white p-4 shadow-2xs';
             card.style.animationDelay = `${Math.min(idx * 55, 280)}ms`;
             card.innerHTML = DOMPurify.sanitize(
                 marked.parse(sectionMd, { gfm: true, breaks: true })
@@ -577,10 +806,8 @@
             stack.appendChild(card);
         });
 
-
         el.appendChild(stack);
     };
-
 
     const setActiveTab = (panelId) => {
         document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -600,9 +827,8 @@
             const target = document.getElementById(btn.dataset.copySlot);
             if (!target) return;
             await navigator.clipboard.writeText(target.innerText.trim());
-            const prev = btn.textContent;
-            btn.textContent = 'Copied';
-            setTimeout(() => { btn.textContent = prev; }, 1300);
+            setCopyFeedback(btn, 'Copied');
+            showToast('Section copied to clipboard');
         });
     });
 
@@ -610,7 +836,9 @@
 
     document.querySelectorAll('.chip').forEach((chip) => {
         chip.addEventListener('click', () => {
-            roleInput.value = chip.textContent.trim();
+            const label = chip.querySelector('span')?.textContent || chip.textContent;
+            roleInput.value = label.trim();
+            syncClearBtn();
             form.requestSubmit();
         });
     });
@@ -622,6 +850,7 @@
         searchContainer.classList.add('flex-1', 'justify-center', 'py-10');
         searchContainer.classList.remove('pt-4', 'pb-3');
         roleInput.value = '';
+        syncClearBtn();
         roleInput.focus();
     });
 
@@ -636,6 +865,7 @@
         searchContainer.classList.add('pt-4', 'pb-3');
         resultContainer.classList.add('hidden');
         loadingState.classList.remove('hidden');
+        lucide.createIcons();
 
         const steps = [
             'Summarizing role & responsibilities',
@@ -668,7 +898,7 @@
             lucide.createIcons();
         } catch (err) {
             resultRoleTitle.textContent = role;
-            resultSummary.innerHTML = `<p class="text-rose-400">${escapeHtml(err.message)}</p>`;
+            resultSummary.innerHTML = `<p class="text-rose-600 font-medium">${escapeHtml(err.message)}</p>`;
             resultPitch.innerHTML = '';
             resultTargets.innerHTML = '';
             resultQueries.innerHTML = '';
