@@ -2,11 +2,10 @@
 # Next Candidate
 > ### Help's You Prepare with your Next Candidate Hire
 
-<a href="https://next-candidate.vercel.app">
-<p align="middle">
-  <img width="1000" alt="download (2) (1)" src="images/thumbnail.png" />
-</p>
+<a href="https://next-candidate-hire.vercel.app/">
+<img width="1000"  alt="download (3) (1)" src="https://github.com/user-attachments/assets/e31735e1-49c6-4858-bab8-9b7829249439" />
 </a>
+
 
 ##### **Langchain Version(Single prompt):** https://next-candidate.vercel.app/
 ##### **Langgraph Version (Currently in Use):** https://next-candidate-hire.vercel.app/  <-- In Use
@@ -27,7 +26,56 @@ Recruiters often get assigned unfamiliar or niche job roles right before screeni
 2. The app analyzes the role and structures the brief.
 3. Review the summary, sourcing ideas, and outreach pitch before calling candidates.
 
-### K-Script
+### K-Script (LangGraph Version)
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as templates/index.html
+    participant App as app.py
+    participant Routes as routes.py
+    participant Agent as agent.py (LangGraph)
+    participant Prompts as prompts.py
+    participant LLM as Gemini API
+
+    Note over App,Routes: Startup (happens once)
+    App->>Routes: register_routes(app)
+
+    Note over User,UI: Request starts
+    User->>UI: Enters job role & clicks Generate
+    UI->>Routes: POST /api/analyze-role { "role": "..." }
+    Routes->>Routes: Validate role is not empty
+    Routes->>Agent: analyze_job_role(role)
+
+    Note over Agent,LLM: Step 1: Sequential Node
+    Agent->>Prompts: layman_messages(role)
+    Prompts-->>Agent: [SystemMessage, HumanMessage]
+    Agent->>LLM: invoke(layman_messages)
+    LLM-->>Agent: AIMessage (layman explanation)
+    Agent->>Agent: _extract_text(resp.content) -> saves to RoleState
+
+    Note over Agent,LLM: Step 2: Parallel Fan-Out Nodes
+    par target_companies_node
+        Agent->>Prompts: target_messages(role, layman_summary)
+        Prompts-->>Agent: messages + TargetList schema
+        Agent->>LLM: structured_invoke()
+        LLM-->>Agent: TargetList
+    and naukri_search_node
+        Agent->>Prompts: naukri_messages(role, layman_summary)
+        Prompts-->>Agent: messages + NaukriQueries schema
+        Agent->>LLM: structured_invoke()
+        LLM-->>Agent: NaukriQueries
+    and pitch_node
+        Agent->>Prompts: pitch_messages(role, layman_summary)
+        Prompts-->>Agent: messages
+        Agent->>LLM: invoke()
+        LLM-->>Agent: AIMessage -> _extract_text()
+    end
+
+    Agent-->>Routes: Returns final RoleState dict
+    Routes-->>UI: HTTP 200 JSON response
+    UI->>User: Renders Role Summary, Pitch, Targets & Naukri Queries
+```
+#### Simplified form (Langchain version)
 ```mermaid
 sequenceDiagram
     actor Recruiter
